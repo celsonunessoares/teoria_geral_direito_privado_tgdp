@@ -2388,9 +2388,14 @@
             // Atualiza estilo ativo na sidebar
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.classList.remove('bg-blue-50', 'text-blue-700', 'dark:bg-blue-950/60', 'dark:text-blue-300',
-                    'font-bold');
-                btn.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100',
-                    'dark:hover:bg-slate-800/70');
+                    'font-bold', 'ring-2', 'ring-white/70');
+                if (btn.id === 'nav-dashboard' || btn.id === 'nav-estudos') {
+                    btn.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100',
+                        'dark:hover:bg-slate-800/70');
+                } else {
+                    btn.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100',
+                        'dark:hover:bg-slate-800/70');
+                }
             });
 
             let activeNavId = `nav-${viewName}`;
@@ -2399,10 +2404,14 @@
             }
             const activeBtn = document.getElementById(activeNavId);
             if (activeBtn) {
-                activeBtn.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100',
-                    'dark:hover:bg-slate-800/70');
-                activeBtn.classList.add('bg-blue-50', 'text-blue-700', 'dark:bg-blue-950/60', 'dark:text-blue-300',
-                    'font-bold');
+                if (activeNavId === 'nav-dashboard' || activeNavId === 'nav-estudos') {
+                    activeBtn.classList.add('ring-2', 'ring-white/70', 'font-bold');
+                } else {
+                    activeBtn.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100',
+                        'dark:hover:bg-slate-800/70');
+                    activeBtn.classList.add('bg-blue-50', 'text-blue-700', 'dark:bg-blue-950/60',
+                        'dark:text-blue-300', 'font-bold');
+                }
             }
 
             // Exibe a view selecionada e renderiza seu conteúdo
@@ -2610,6 +2619,8 @@
             const levelQuestions = getQuestionsByLevel(level);
             const currentIdx = appState.currentQuestionIndexByLevel[level] || 0;
             const question = levelQuestions[currentIdx];
+            const allQuestions = QUESTIONS_DB;
+            const globalCurrentIdx = allQuestions.findIndex(q => q.id === question.id);
             const qState = appState.questionsState[question.id];
 
             // Cabeçalho de Nível
@@ -2633,7 +2644,7 @@
             }
 
             document.getElementById('exam-question-counter').textContent =
-                `Questão ${String(currentIdx + 1).padStart(2, '0')} de 20`;
+                `Questão ${String(globalCurrentIdx + 1).padStart(2, '0')} de ${allQuestions.length}`;
             document.getElementById('exam-subject-label').textContent = `Eixo Temático: ${question.subject}`;
             document.getElementById('q-number-tag').textContent = `QUESTÃO #${String(question.id).padStart(2, '0')}`;
             document.getElementById('q-statement').textContent = question.statement;
@@ -2669,15 +2680,16 @@
                 statusTag.className = 'hidden';
             }
 
-            // Pílulas de Navegação do Bloco (20 questões)
-            const completedInBlock = levelQuestions.filter(q => appState.questionsState[q.id].status !== 'unanswered')
+            // Navegação rápida e progresso das 60 questões
+            const completedQuestions = allQuestions.filter(q => appState.questionsState[q.id].status !== 'unanswered')
                 .length;
-            document.getElementById('block-progress-text').textContent = `${completedInBlock}/20 concluídas`;
+            document.getElementById('block-progress-text').textContent =
+                `${completedQuestions}/${allQuestions.length} concluídas`;
 
             const pillsGrid = document.getElementById('question-pills-grid');
-            pillsGrid.innerHTML = levelQuestions.map((q, idx) => {
+            pillsGrid.innerHTML = allQuestions.map((q, idx) => {
                 const st = appState.questionsState[q.id].status;
-                const isCurrent = idx === currentIdx;
+                const isCurrent = q.id === question.id;
                 let pillClass =
                     'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-transparent';
                 if (st === 'correct') pillClass = 'bg-emerald-500 text-white border-emerald-600';
@@ -2687,8 +2699,8 @@
                     ' ring-2 ring-blue-600 ring-offset-1 dark:ring-offset-slate-900 font-extrabold';
 
                 return `
-                    <button onclick="jumpToQuestionInBlock(${idx})" class="h-8 rounded-lg text-xs font-semibold border transition flex items-center justify-center ${pillClass}">
-                        ${String(idx + 1).padStart(2, '0')}
+                    <button onclick="jumpToQuestionInBlock(${idx})" aria-label="Ir para a questão ${String(q.id).padStart(2, '0')}" title="Questão ${String(q.id).padStart(2, '0')}" class="h-8 rounded-lg text-xs font-semibold border transition flex items-center justify-center ${pillClass}">
+                        ${String(q.id).padStart(2, '0')}
                     </button>
                 `;
             }).join('');
@@ -2895,20 +2907,23 @@
         }
 
         function jumpToQuestionInBlock(index) {
-            const level = appState.currentExamLevel;
-            const levelQuestions = getQuestionsByLevel(level);
-            if (index >= 0 && index < levelQuestions.length) {
-                appState.currentQuestionIndexByLevel[level] = index;
-                saveState();
-                renderExamQuestion();
+            if (index >= 0 && index < QUESTIONS_DB.length) {
+                const question = QUESTIONS_DB[index];
+                const levelQuestions = getQuestionsByLevel(question.level);
+                appState.currentExamLevel = question.level;
+                appState.currentQuestionIndexByLevel[question.level] =
+                    levelQuestions.findIndex(q => q.id === question.id);
+                navigateTo('simulado');
             }
         }
 
         function prevQuestion() {
             const level = appState.currentExamLevel;
+            const levelQuestions = getQuestionsByLevel(level);
             const currentIdx = appState.currentQuestionIndexByLevel[level] || 0;
-            if (currentIdx > 0) {
-                jumpToQuestionInBlock(currentIdx - 1);
+            const globalIdx = QUESTIONS_DB.findIndex(q => q.id === levelQuestions[currentIdx].id);
+            if (globalIdx > 0) {
+                jumpToQuestionInBlock(globalIdx - 1);
             }
         }
 
@@ -2916,11 +2931,12 @@
             const level = appState.currentExamLevel;
             const levelQuestions = getQuestionsByLevel(level);
             const currentIdx = appState.currentQuestionIndexByLevel[level] || 0;
-            if (currentIdx < levelQuestions.length - 1) {
-                jumpToQuestionInBlock(currentIdx + 1);
+            const globalIdx = QUESTIONS_DB.findIndex(q => q.id === levelQuestions[currentIdx].id);
+            if (globalIdx < QUESTIONS_DB.length - 1) {
+                jumpToQuestionInBlock(globalIdx + 1);
             } else {
                 navigateTo('dashboard');
-                showToast(`Bloco ${getLevelName(level)} revisado! Confira seu desempenho.`);
+                showToast('As 60 questões foram revisadas! Confira seu desempenho.');
             }
         }
 
