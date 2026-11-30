@@ -1,16 +1,21 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="light">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simulado de Concursos - Teoria Geral do Direito Privado & LINDB</title>
+    <title>JurisMaster Pro — Direito Civil: Personalidade, ADPF 54, Capacidade e Emancipação</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
@@ -18,1575 +23,774 @@
                     },
                     colors: {
                         brand: {
-                            50: '#f0f7ff',
-                            100: '#e0effe',
-                            500: '#2563eb',
-                            600: '#1d4ed8',
-                            700: '#1e40af',
-                            800: '#1e3a8a',
-                            900: '#0f172a',
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
                         }
                     }
                 }
             }
         }
     </script>
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-        }
 
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
-        }
-
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-    </style>
 </head>
 
-<body class="text-slate-800 min-h-screen flex flex-col justify-between antialiased">
+<body
+    class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col lg:flex-row overflow-x-hidden">
 
-    <!-- Navigation Header -->
-    <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
-        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="bg-brand-600 p-2 rounded-lg text-white font-bold text-lg">
-                    ⚖️
-                </div>
-                <div>
-                    <h1 class="font-bold text-base md:text-lg leading-tight">Simulado para Concursos Públicos</h1>
-                    <p class="text-xs text-slate-400">Teoria Geral do Direito Privado & LINDB (60 Questões)</p>
-                </div>
+    <!-- HEADER MOBILE -->
+    <header
+        class="lg:hidden sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+            <div
+                class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white font-bold shadow-sm">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
+                    </svg>
             </div>
-
-            <div class="flex items-center space-x-2">
-                <button onclick="abrirNavegadorQuestoes()"
-                    class="px-3 py-1.5 text-xs md:text-sm bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg border border-slate-700 transition flex items-center gap-1.5">
-                    <span>📋</span>
-                    <span class="hidden sm:inline">Quadro de Questões</span>
-                </button>
-                <button onclick="solicitarReiniciar()"
-                    class="px-3 py-1.5 text-xs md:text-sm bg-red-950/40 hover:bg-red-900/60 text-red-300 rounded-lg border border-red-800/50 transition flex items-center gap-1.5">
-                    <span>🔄</span>
-                    <span class="hidden sm:inline">Reiniciar</span>
-                </button>
+            <div>
+                <h1 class="font-bold text-sm tracking-tight leading-none">JurisMaster TGPD</h1>
+                <span class="text-[11px] text-slate-500 dark:text-slate-400">Direito Civil • Parte Geral</span>
             </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <button onclick="toggleTheme()" aria-label="Alternar tema"
+                class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                <svg class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+            </button>
+            <button onclick="toggleMobileSidebar()" aria-label="Abrir menu"
+                class="p-2.5 rounded-xl bg-blue-600 text-white hover:bg-blue-700 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+            </button>
         </div>
     </header>
 
-    <!-- Stats & Progress Bar Header -->
-    <section class="bg-white border-b border-slate-200 shadow-sm sticky top-[61px] z-20">
-        <div class="max-w-6xl mx-auto px-4 py-3">
-            <div class="grid grid-cols-2 md:grid-cols-5 gap-3 text-center mb-2 text-xs md:text-sm">
-                <div class="bg-slate-50 p-2 rounded-lg border border-slate-100">
-                    <span
-                        class="text-slate-500 block text-[11px] uppercase tracking-wider font-semibold">Progresso</span>
-                    <span id="stat-questao-numero" class="font-bold text-slate-800">1 / 60</span>
-                </div>
-                <div class="bg-emerald-50 p-2 rounded-lg border border-emerald-100">
-                    <span
-                        class="text-emerald-600 block text-[11px] uppercase tracking-wider font-semibold">Acertos</span>
-                    <span id="stat-acertos" class="font-bold text-emerald-700">0 (0%)</span>
-                </div>
-                <div class="bg-rose-50 p-2 rounded-lg border border-rose-100">
-                    <span class="text-rose-600 block text-[11px] uppercase tracking-wider font-semibold">Erros</span>
-                    <span id="stat-erros" class="font-bold text-rose-700">0 (0%)</span>
-                </div>
-                <div class="bg-blue-50 p-2 rounded-lg border border-blue-100 col-span-2 md:col-span-2">
-                    <span class="text-blue-600 block text-[11px] uppercase tracking-wider font-semibold">Aproveitamento
-                        Geral</span>
-                    <span id="stat-aproveitamento" class="font-bold text-blue-800">0%</span>
-                </div>
-            </div>
-            <!-- Progress Bar -->
-            <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
-                <div id="barra-progresso" class="bg-brand-600 h-2 rounded-full transition-all duration-300"
-                    style="width: 0%"></div>
-            </div>
-        </div>
-    </section>
+    <!-- OVERLAY MOBILE SIDEBAR -->
+    <div id="sidebar-backdrop" onclick="toggleMobileSidebar()"
+        class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden lg:hidden"></div>
 
-    <!-- Main Content Area -->
-    <main class="max-w-4xl mx-auto px-4 py-6 w-full flex-grow">
-
-        <!-- Quiz Screen -->
-        <div id="tela-simulado" class="block space-y-6">
-            <!-- Question Card -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 md:p-8">
-                <!-- Question Badge Header -->
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
-                    <div class="flex items-center gap-2">
-                        <span id="badge-numero"
-                            class="bg-brand-100 text-brand-800 font-bold px-3 py-1 rounded-full text-xs">
-                            Questão 1 de 60
-                        </span>
-                        <span id="badge-nivel"
-                            class="bg-slate-100 text-slate-700 font-medium px-2.5 py-1 rounded-full text-xs">
-                            Nível Fácil
-                        </span>
+    <!-- MENU LATERAL DE NAVEGAÇÃO (SIDEBAR) -->
+    <aside id="sidebar"
+        class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out">
+        <div class="p-5 overflow-y-auto">
+            <!-- Logo -->
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white font-bold shadow-md">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
+                            </svg>
                     </div>
-                    <span id="badge-topico"
-                        class="text-xs text-slate-500 font-medium bg-slate-50 px-2.5 py-1 rounded-md border border-slate-200">
-                        LINDB - Revogação
-                    </span>
+                    <div>
+                        <span class="font-extrabold text-base tracking-tight block">JurisMaster Pro</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">Preparação Jurídica</span>
+                    </div>
+                </div>
+                <button onclick="toggleMobileSidebar()"
+                    class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-slate-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+
+            <!-- Fluxo de Aprendizagem -->
+            <div
+                class="mb-6 p-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                    Ciclo de Estudo</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Estudar → Revisar → Responder →
+                    Corrigir → Analisar Erros → Evoluir</p>
+            </div>
+
+            <!-- Navegação Principal -->
+            <nav class="space-y-1.5" aria-label="Menu principal">
+                <button onclick="navigateTo('dashboard')" id="nav-dashboard"
+                    class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition-all">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+                        </svg>
+                    <span>Painel Principal</span>
+                </button>
+
+                <button onclick="navigateTo('estudos')" id="nav-estudos"
+                    class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition-all">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    <span>Área de Estudos</span>
+                    <span
+                        class="ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">Base</span>
+                </button>
+
+                <div class="pt-3 pb-1 px-3">
+                    <span
+                        class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Simulados
+                        (60 Questões)</span>
                 </div>
 
+                <button onclick="openExamLevel('facil')" id="nav-simulado-facil"
+                    class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        <span>Nível Fácil (01–20)</span>
+                    </div>
+                    <span id="badge-facil" class="text-xs font-semibold text-slate-500 dark:text-slate-400">0/20</span>
+                </button>
+
+                <button onclick="openExamLevel('medio')" id="nav-simulado-medio"
+                    class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                        <span>Nível Médio (21–40)</span>
+                    </div>
+                    <span id="badge-medio" class="text-xs font-semibold text-slate-500 dark:text-slate-400">0/20</span>
+                </button>
+
+                <button onclick="openExamLevel('dificil')" id="nav-simulado-dificil"
+                    class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                        <span>Nível Difícil (41–60)</span>
+                    </div>
+                    <span id="badge-dificil"
+                        class="text-xs font-semibold text-slate-500 dark:text-slate-400">0/20</span>
+                </button>
+
+                <div class="pt-3 pb-1 px-3">
+                    <span
+                        class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Análise
+                        & Fixação</span>
+                </div>
+
+                <button onclick="navigateTo('revisao')" id="nav-revisao"
+                    class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition-all">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                        </svg>
+                    <span>Área de Revisão</span>
+                </button>
+
+                <button onclick="navigateTo('estatisticas')" id="nav-estatisticas"
+                    class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition-all">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                    <span>Estatísticas Detalhadas</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Rodapé Sidebar -->
+        <div class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+            <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <span>Progresso Geral</span>
+                <span id="sidebar-progress-pct" class="font-bold text-blue-600 dark:text-blue-400">0%</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div id="sidebar-progress-bar" class="h-full bg-blue-600 transition-all duration-500" style="width: 0%">
+                </div>
+            </div>
+            <button onclick="toggleTheme()"
+                class="hidden lg:flex w-full items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition">
+                <svg class="w-4 h-4 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                <span id="theme-label">Alternar Modo Escuro</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ÁREA DE CONTEÚDO PRINCIPAL -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+
+        <!-- ==================== VIEW 1: PAINEL PRINCIPAL (DASHBOARD) ==================== -->
+        <section id="view-dashboard" class="view-section fade-in space-y-6">
+            <!-- Hero Banner -->
+            <div
+                class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white p-6 sm:p-8 shadow-lg border border-slate-800">
+                <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="space-y-2 max-w-2xl">
+                        <div
+                            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold">
+                            <span>Direito Civil • Parte Geral (CC/2002)</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">TGPD: Personalidade Civil, ADPF 54,
+                            Capacidade e Emancipação</h2>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                            Plataforma integralmente fundamentada nos materiais de aula, julgados do STF/STJ (ADPF 54,
+                            REsp 931.556/RS, REsp 1.415.727/SC), Lei nº 9.434/97, Resolução CFM nº 2.173/2017 e Estatuto
+                            da Pessoa com Deficiência (Lei nº 13.146/2015).
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+                        <button onclick="navigateTo('estudos')"
+                            class="px-5 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                                </svg>
+                            <span>Estudar Resumos</span>
+                        </button>
+                        <button onclick="openExamLevel('facil')"
+                            class="px-5 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            <span>Iniciar Simulado</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cards de KPIs Rápidos -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+                <div
+                    class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Respondidas</span>
+                    <p id="kpi-answered" class="text-2xl font-extrabold mt-1 text-slate-900 dark:text-white">0<span
+                            class="text-sm font-normal text-slate-400">/60</span></p>
+                </div>
+                <div
+                    class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+                    <span class="text-xs font-medium text-emerald-600 dark:text-emerald-400">Acertos</span>
+                    <p id="kpi-correct" class="text-2xl font-extrabold mt-1 text-emerald-600 dark:text-emerald-400">0
+                    </p>
+                </div>
+                <div
+                    class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+                    <span class="text-xs font-medium text-rose-600 dark:text-rose-400">Erros</span>
+                    <p id="kpi-wrong" class="text-2xl font-extrabold mt-1 text-rose-600 dark:text-rose-400">0</p>
+                </div>
+                <div
+                    class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+                    <span class="text-xs font-medium text-amber-600 dark:text-amber-400">Tempo Esgotado</span>
+                    <p id="kpi-timeout" class="text-2xl font-extrabold mt-1 text-amber-600 dark:text-amber-400">0</p>
+                </div>
+                <div
+                    class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+                    <span class="text-xs font-medium text-blue-600 dark:text-blue-400">Aproveitamento</span>
+                    <p id="kpi-accuracy" class="text-2xl font-extrabold mt-1 text-blue-600 dark:text-blue-400">0%</p>
+                </div>
+                <div
+                    class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+                    <span class="text-xs font-medium text-indigo-600 dark:text-indigo-400">Tempo Médio</span>
+                    <p id="kpi-avg-time" class="text-2xl font-extrabold mt-1 text-indigo-600 dark:text-indigo-400">00:00
+                    </p>
+                </div>
+            </div>
+
+            <!-- Cards dos 3 Blocos de Simulado -->
+            <div>
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Blocos de Simulados por Dificuldade
+                    </h3>
+                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400">03:12 por questão • Gabarito
+                        equilibrado (15 A, 15 B, 15 C, 15 D)</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Bloco Fácil -->
+                    <div
+                        class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover:border-emerald-500/50 transition">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span
+                                    class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">NÍVEL
+                                    FÁCIL</span>
+                                <span class="text-xs font-semibold text-slate-400">Questões 01 a 20</span>
+                            </div>
+                            <h4 class="text-lg font-bold mb-2">Fundamentos e Conceitos</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">
+                                Literalidade do Código Civil (Arts. 1º a 6º), início e fim da personalidade, conceitos
+                                básicos de capacidade, emancipação e ADPF 54.
+                            </p>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                    <span id="dash-facil-status" class="text-slate-600 dark:text-slate-300">0 de 20
+                                        respondidas</span>
+                                    <span id="dash-facil-acc" class="text-emerald-600 dark:text-emerald-400">0%
+                                        acertos</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div id="dash-facil-bar" class="h-full bg-emerald-500 transition-all duration-500"
+                                        style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <button onclick="openExamLevel('facil')"
+                                class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition shadow-xs">
+                                Acessar Bloco Fácil
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bloco Médio -->
+                    <div
+                        class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover:border-amber-500/50 transition">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span
+                                    class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">NÍVEL
+                                    MÉDIO</span>
+                                <span class="text-xs font-semibold text-slate-400">Questões 21 a 40</span>
+                            </div>
+                            <h4 class="text-lg font-bold mb-2">Interpretação e Aplicação</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">
+                                Comparação entre teorias do nascituro, sanções (nulidade vs. anulabilidade), Estatuto da
+                                Pessoa com Deficiência e requisitos da emancipação.
+                            </p>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                    <span id="dash-medio-status" class="text-slate-600 dark:text-slate-300">0 de 20
+                                        respondidas</span>
+                                    <span id="dash-medio-acc" class="text-amber-600 dark:text-amber-400">0%
+                                        acertos</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div id="dash-medio-bar" class="h-full bg-amber-500 transition-all duration-500"
+                                        style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <button onclick="openExamLevel('medio')"
+                                class="w-full py-3 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm transition shadow-xs">
+                                Acessar Bloco Médio
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bloco Difícil -->
+                    <div
+                        class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover:border-rose-500/50 transition">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span
+                                    class="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">NÍVEL
+                                    DIFÍCIL</span>
+                                <span class="text-xs font-semibold text-slate-400">Questões 41 a 60</span>
+                            </div>
+                            <h4 class="text-lg font-bold mb-2">Análise Crítica e Casos Práticos</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">
+                                Casos práticos (Lucas/REsp 931.556, Fabiana/ADPF 54, Clarice e Maria/OAB), ponderação
+                                constitucional, protocolo CFM 2.173/17 e exceções legais.
+                            </p>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                    <span id="dash-dificil-status" class="text-slate-600 dark:text-slate-300">0 de 20
+                                        respondidas</span>
+                                    <span id="dash-dificil-acc" class="text-rose-600 dark:text-rose-400">0%
+                                        acertos</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div id="dash-dificil-bar" class="h-full bg-rose-500 transition-all duration-500"
+                                        style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <button onclick="openExamLevel('dificil')"
+                                class="w-full py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm transition shadow-xs">
+                                Acessar Bloco Difícil
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desempenho por Assunto & Gerenciamento Geral -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Desempenho por Assunto -->
+                <div
+                    class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs">
+                    <h3 class="text-base font-bold mb-4">Desempenho por Eixo Temático</h3>
+                    <div id="subject-performance-list" class="space-y-4">
+                        <!-- Preenchido via JS -->
+                    </div>
+                </div>
+
+                <!-- Gerenciamento Geral dos Simulados (RESET GERAL EXCLUSIVO AQUI) -->
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-rose-200 dark:border-rose-900/50 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2.5 text-rose-600 dark:text-rose-400 mb-3">
+                            <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                </svg>
+                            <h3 class="text-base font-bold">Gerenciamento Geral</h3>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                            Deseja recomeçar toda a sua jornada de avaliação do zero? Você pode reiniciar todas as 60
+                            questões simultaneamente. Os resumos de estudo serão preservados.
+                        </p>
+                        <div
+                            class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 mb-5">
+                            <strong>Integridade do Gabarito:</strong> <span id="distribution-check-badge"
+                                class="text-emerald-600 dark:text-emerald-400 font-semibold">Validado (15A • 15B • 15C •
+                                15D)</span>
+                        </div>
+                    </div>
+                    <button onclick="promptResetAll()"
+                        class="w-full py-3.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                        <span>RESETAR TODAS AS QUESTÕES</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: ÁREA DE ESTUDOS (RESUMOS) ==================== -->
+        <section id="view-estudos" class="view-section hidden fade-in space-y-6">
+            <div
+                class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <div>
+                    <h2 class="text-2xl font-extrabold">Área de Estudos & Resumos Sistematizados</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Os cinco módulos estão reunidos nesta página e organizados em sequência para consulta e revisão.</p>
+                </div>
+                <div class="relative w-full sm:w-72">
+                    <input type="text" id="study-search" oninput="filterStudyTopics()"
+                        placeholder="Buscar artigo, teoria, julgado..."
+                        class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                </div>
+            </div>
+
+            <!-- Todos os materiais são apresentados em sequência -->
+            <div id="study-content-container"
+                class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xs space-y-10">
+                <!-- Gerado via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 3: ÁREA DE SIMULADOS ==================== -->
+        <section id="view-simulado" class="view-section hidden fade-in space-y-5">
+            <!-- Barra Superior do Simulado -->
+            <div
+                class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-3">
+                    <span id="exam-level-badge"
+                        class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800">NÍVEL
+                        FÁCIL</span>
+                    <div>
+                        <h2 id="exam-question-counter" class="text-base sm:text-lg font-bold">Questão 01 de 20</h2>
+                        <span id="exam-subject-label" class="text-xs text-slate-500 dark:text-slate-400">Assunto: Início
+                            da Personalidade</span>
+                    </div>
+                </div>
+
+                <!-- Contador Regressivo Individual (03:12 = 192s) -->
+                <div class="flex items-center justify-between md:justify-end gap-3">
+                    <button onclick="toggleFavoriteCurrent()" id="btn-favorite-current"
+                        class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1.5 text-xs font-semibold"
+                        title="Favoritar questão">
+                        <svg id="icon-favorite-current" class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                            </svg>
+                        <span class="hidden sm:inline">Favoritar</span>
+                    </button>
+
+                    <div id="timer-box"
+                        class="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 text-white border border-slate-700 shadow-xs">
+                        <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <div>
+                            <span class="block text-[10px] uppercase tracking-wider text-slate-400 leading-none">Tempo
+                                Restante</span>
+                            <span id="timer-display"
+                                class="font-mono text-lg font-extrabold tracking-wider text-amber-400">03:12</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra de Progresso do Bloco -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+                <div class="flex items-center justify-between text-xs font-semibold mb-2">
+                    <span class="text-slate-500 dark:text-slate-400">Navegação Rápida do Bloco</span>
+                    <span id="block-progress-text" class="text-blue-600 dark:text-blue-400">0/20 concluídas</span>
+                </div>
+                <div id="question-pills-grid" class="grid grid-cols-10 sm:grid-cols-20 gap-1.5">
+                    <!-- 20 pílulas geradas via JS -->
+                </div>
+            </div>
+
+            <!-- Cartão da Questão -->
+            <div
+                class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xs space-y-6">
                 <!-- Enunciado -->
-                <div id="enunciado-texto" class="text-slate-800 text-base md:text-lg font-medium leading-relaxed mb-6">
-                    Carregando questão...
-                </div>
-
-                <!-- Alternativas -->
-                <div id="container-alternativas" class="space-y-3">
-                    <!-- Dinamicamente geradas pelo JavaScript -->
-                </div>
-
-                <!-- Feedback Box (Oculto inicialmente) -->
-                <div id="caixa-feedback" class="hidden mt-6 p-5 rounded-xl border transition-all duration-300">
-                    <div id="feedback-titulo" class="font-bold text-base md:text-lg mb-2 flex items-center gap-2">
-                        <!-- Título dinâmico -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <span id="q-number-tag"
+                            class="px-2.5 py-1 rounded-lg bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 text-xs font-extrabold">QUESTÃO
+                            #01</span>
+                        <span id="q-status-tag" class="hidden px-2.5 py-1 rounded-lg text-xs font-bold"></span>
                     </div>
-                    <div id="feedback-explicacao" class="text-sm md:text-base leading-relaxed space-y-2">
-                        <!-- Explicação detalhada -->
-                    </div>
+                    <p id="q-statement"
+                        class="text-base sm:text-lg font-medium leading-relaxed text-slate-900 dark:text-slate-100 whitespace-pre-line">
+                        Carregando enunciado...
+                    </p>
                 </div>
 
-                <!-- Action Controls -->
-                <div class="mt-8 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
-                    <button onclick="solicitarReiniciar()"
-                        class="text-xs text-slate-500 hover:text-slate-700 underline">
-                        Reiniciar Simulado
+                <!-- Alternativas A, B, C, D -->
+                <div id="q-options-container" class="space-y-3">
+                    <!-- Renderizado via JS -->
+                </div>
+
+                <!-- Botão Confirmar Resposta (aparece após seleção antes de confirmar) -->
+                <div id="confirm-action-area" class="hidden pt-2">
+                    <button onclick="confirmAnswer()" id="btn-confirm-answer"
+                        class="w-full sm:w-auto px-8 py-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm tracking-wide shadow-md transition flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                        <span>CONFIRMAR RESPOSTA</span>
                     </button>
+                </div>
 
-                    <div class="flex items-center gap-3">
-                        <button id="btn-responder" onclick="responderQuestao()" disabled
-                            class="px-6 py-3 bg-brand-600 hover:bg-brand-700 disabled:bg-slate-300 text-white font-semibold rounded-xl shadow hover:shadow-md transition duration-200 text-sm md:text-base">
-                            Responder
-                        </button>
-                        <button id="btn-proxima" onclick="proximaQuestao()"
-                            class="hidden px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow hover:shadow-md transition duration-200 text-sm md:text-base flex items-center gap-2">
-                            <span>Próxima Questão</span>
-                            <span>➔</span>
-                        </button>
+                <!-- Feedback & Explicação Fundamentada (após confirmação ou tempo esgotado) -->
+                <div id="feedback-container" class="hidden rounded-2xl p-5 sm:p-6 border space-y-4 fade-in">
+                    <div class="flex items-start gap-3">
+                        <div id="feedback-icon" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
+                        </div>
+                        <div>
+                            <h4 id="feedback-title" class="text-lg font-extrabold"></h4>
+                            <p id="feedback-subtitle" class="text-sm font-medium mt-0.5"></p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="space-y-3 pt-2 border-t border-slate-200/70 dark:border-slate-700/70 text-sm leading-relaxed">
+                        <div>
+                            <span
+                                class="font-bold uppercase text-xs tracking-wider text-slate-500 dark:text-slate-400 block mb-1">Fundamentação
+                                Exclusiva (Material de Aula):</span>
+                            <p id="feedback-explanation" class="text-slate-800 dark:text-slate-200"></p>
+                        </div>
+
+                        <div id="feedback-wrong-reason-box"
+                            class="hidden p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20">
+                            <span
+                                class="font-bold uppercase text-xs tracking-wider text-rose-700 dark:text-rose-300 block mb-1">Por
+                                que a sua alternativa está incorreta:</span>
+                            <p id="feedback-wrong-reason" class="text-slate-800 dark:text-slate-200"></p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30">
+                            <span
+                                class="font-bold uppercase text-xs tracking-wider text-amber-700 dark:text-amber-300 flex items-center gap-1.5 mb-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                    </svg>
+                                BIZU DE MEMORIZAÇÃO:
+                            </span>
+                            <p id="feedback-bizu" class="text-slate-800 dark:text-slate-200 font-medium"></p>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- Final Result Screen (Hidden by default) -->
-        <div id="tela-resultado" class="hidden space-y-6">
-            <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 md:p-10 text-center">
-                <div class="inline-flex p-4 rounded-full bg-blue-50 text-brand-600 mb-4 text-4xl">
-                    🏆
-                </div>
-                <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mb-2">SIMULADO CONCLUÍDO</h2>
-                <p class="text-slate-600 text-sm md:text-base mb-8">Confira abaixo o seu resultado completo de
-                    desempenho no teste.</p>
-
-                <!-- Performance Grid -->
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                        <span class="text-xs text-slate-500 font-semibold block uppercase">Total de Questões</span>
-                        <span class="text-2xl font-bold text-slate-800">60</span>
-                    </div>
-                    <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-200">
-                        <span class="text-xs text-emerald-600 font-semibold block uppercase">Acertos</span>
-                        <span id="res-acertos" class="text-2xl font-bold text-emerald-700">0</span>
-                    </div>
-                    <div class="bg-rose-50 p-4 rounded-xl border border-rose-200">
-                        <span class="text-xs text-rose-600 font-semibold block uppercase">Erros</span>
-                        <span id="res-erros" class="text-2xl font-bold text-rose-700">0</span>
-                    </div>
-                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-200">
-                        <span class="text-xs text-blue-600 font-semibold block uppercase">Aproveitamento</span>
-                        <span id="res-porcentagem" class="text-2xl font-bold text-blue-800">0%</span>
-                    </div>
-                </div>
-
-                <!-- Mensagem Avaliativa -->
-                <div id="mensagem-desempenho"
-                    class="p-5 rounded-xl bg-slate-50 border border-slate-200 mb-8 text-left md:text-center text-slate-700 text-sm md:text-base leading-relaxed">
-                    <!-- Mensagem adaptativa baseada na % de acertos -->
-                </div>
-
-                <!-- Action Buttons -->
-                <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
-                    <button onclick="abrirNavegadorQuestoes()"
-                        class="w-full sm:w-auto px-6 py-3.5 bg-slate-800 hover:bg-slate-900 text-white font-semibold rounded-xl transition shadow">
-                        📋 Revisar Questões
+            <!-- Controles Inferiores de Navegação & Reset do Bloco Atual -->
+            <div
+                class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-2 w-full sm:w-auto">
+                    <button onclick="prevQuestion()" id="btn-prev-q"
+                        class="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-semibold transition flex items-center justify-center gap-1.5 disabled:opacity-40">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                            </svg>
+                        <span>Anterior</span>
                     </button>
-                    <button onclick="solicitarReiniciar()"
-                        class="w-full sm:w-auto px-6 py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl transition shadow">
-                        🔄 Refazer Simulado
+                    <button onclick="nextQuestion()" id="btn-next-q"
+                        class="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-slate-900 dark:bg-blue-600 hover:bg-slate-800 dark:hover:bg-blue-500 text-white text-sm font-bold transition flex items-center justify-center gap-1.5">
+                        <span>PRÓXIMA QUESTÃO</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                            </svg>
                     </button>
+                </div>
+
+                <!-- BOTÃO RESETAR BLOCO ATUAL (Posicionado discretamente na tela do simulado) -->
+                <button onclick="promptResetCurrentBlock()" id="btn-reset-current-block"
+                    class="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-amber-50 hover:text-amber-800 hover:border-amber-300 dark:hover:bg-amber-950/40 dark:hover:text-amber-300 text-xs font-semibold transition flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                    <span id="reset-block-btn-label">RESETAR BLOCO ATUAL (FÁCIL)</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 4: ÁREA DE REVISÃO ==================== -->
+        <section id="view-revisao" class="view-section hidden fade-in space-y-6">
+            <div
+                class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-extrabold">Área de Revisão de Questões</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Filtre por desempenho, revise
+                        fundamentações, consulte favoritas ou refaça questões específicas.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="setReviewFilter('all')" data-rfilter="all"
+                        class="rfilter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white">Todas
+                        (60)</button>
+                    <button onclick="setReviewFilter('correct')" data-rfilter="correct"
+                        class="rfilter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Acertadas</button>
+                    <button onclick="setReviewFilter('wrong')" data-rfilter="wrong"
+                        class="rfilter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Erradas</button>
+                    <button onclick="setReviewFilter('timeout')" data-rfilter="timeout"
+                        class="rfilter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Tempo
+                        Esgotado</button>
+                    <button onclick="setReviewFilter('unanswered')" data-rfilter="unanswered"
+                        class="rfilter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Não
+                        Respondidas</button>
+                    <button onclick="setReviewFilter('favorites')" data-rfilter="favorites"
+                        class="rfilter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">★
+                        Favoritas</button>
                 </div>
             </div>
-        </div>
+
+            <!-- Alerta de Assuntos que precisam de mais atenção -->
+            <div id="attention-subjects-box"
+                class="hidden bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 rounded-2xl p-5">
+                <h3 class="text-sm font-bold text-amber-900 dark:text-amber-300 flex items-center gap-2 mb-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                    Pontos de Atenção Identificados:
+                </h3>
+                <p id="attention-subjects-text" class="text-sm text-amber-800 dark:text-amber-200"></p>
+            </div>
+
+            <div id="review-list-container" class="space-y-4">
+                <!-- Cards gerados via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 5: ESTATÍSTICAS DETALHADAS ==================== -->
+        <section id="view-estatisticas" class="view-section hidden fade-in space-y-6">
+            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <h2 class="text-2xl font-extrabold">Estatísticas & Diagnóstico de Performance</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Análise quantitativa e qualitativa do seu
+                    rendimento por nível, assunto e histórico de tentativas.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Gráfico de Barras por Nível -->
+                <div
+                    class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-5">
+                    <h3 class="text-base font-bold">Aproveitamento por Nível de Dificuldade</h3>
+                    <div id="stats-levels-container" class="space-y-5">
+                        <!-- Gerado via JS -->
+                    </div>
+                </div>
+
+                <!-- Distribuição de Status das 60 Questões -->
+                <div
+                    class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-5">
+                    <h3 class="text-base font-bold">Panorama Geral das 60 Questões</h3>
+                    <div id="stats-status-breakdown" class="space-y-4">
+                        <!-- Gerado via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Histórico de Tentativas e Resets -->
+            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <h3 class="text-base font-bold mb-4">Histórico Recente de Atividades</h3>
+                <div id="history-log-container" class="space-y-2.5 max-h-80 overflow-y-auto">
+                    <!-- Gerado via JS -->
+                </div>
+            </div>
+        </section>
+
     </main>
 
-    <!-- Modal: Quadro / Revisão de Questões -->
-    <div id="modal-navegacao"
-        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <!-- MODAL DE CONFIRMAÇÃO OBRIGATÓRIA (PARA RESETS E AVISOS) -->
+    <div id="confirm-modal"
+        class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs hidden items-center justify-center p-4">
         <div
-            class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
-            <!-- Modal Header -->
-            <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
-                <div>
-                    <h3 class="font-bold text-lg text-slate-800">Quadro de Revisão de Questões</h3>
-                    <p class="text-xs text-slate-500">Clique em qualquer número para navegar ou revisar.</p>
+            class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 fade-in">
+            <div class="flex items-center gap-3">
+                <div id="modal-icon-wrapper" class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0">
                 </div>
-                <button onclick="fecharNavegadorQuestoes()"
-                    class="p-2 text-slate-400 hover:text-slate-600 text-xl font-bold">
-                    ✕
+                <h3 id="modal-title" class="text-lg font-extrabold text-slate-900 dark:text-white"></h3>
+            </div>
+            <p id="modal-message" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+
+            <!-- Opção específica para limpar favoritas no reset -->
+            <label id="modal-favorites-checkbox-wrapper"
+                class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 cursor-pointer text-xs font-medium text-slate-700 dark:text-slate-300">
+                <input type="checkbox" id="modal-clear-favorites"
+                    class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500">
+                <span>Também remover as marcações de questões favoritas deste escopo</span>
+            </label>
+
+            <div class="flex items-center justify-end gap-3 pt-2">
+                <button onclick="closeConfirmModal()" id="modal-cancel-btn"
+                    class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold transition">
+                    CANCELAR
                 </button>
-            </div>
-
-            <!-- Legend & Content -->
-            <div class="p-5 overflow-y-auto space-y-6 custom-scrollbar flex-grow">
-                <!-- Legenda de Cores -->
-                <div class="flex flex-wrap gap-4 text-xs font-medium pb-2 border-b border-slate-100">
-                    <div class="flex items-center gap-1.5">
-                        <span class="w-3.5 h-3.5 bg-emerald-500 rounded-sm"></span>
-                        <span>Acertadas</span>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                        <span class="w-3.5 h-3.5 bg-rose-500 rounded-sm"></span>
-                        <span>Erradas</span>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                        <span class="w-3.5 h-3.5 bg-slate-200 rounded-sm"></span>
-                        <span>Pendentes</span>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                        <span class="w-3.5 h-3.5 ring-2 ring-brand-600 bg-white rounded-sm"></span>
-                        <span>Atual</span>
-                    </div>
-                </div>
-
-                <!-- Grid de 60 botões -->
-                <div id="grid-botoes-questoes" class="grid grid-cols-5 sm:grid-cols-10 gap-2.5">
-                    <!-- Preenchido via JS -->
-                </div>
-
-                <!-- Visualização da questão selecionada na revisão -->
-                <div id="detalhes-revisao" class="hidden bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-3">
-                    <!-- Conteúdo detalhado para revisão -->
-                </div>
-            </div>
-
-            <!-- Modal Footer -->
-            <div class="p-4 border-t border-slate-100 bg-slate-50 flex justify-end">
-                <button onclick="fecharNavegadorQuestoes()"
-                    class="px-5 py-2 bg-slate-800 text-white font-medium text-sm rounded-lg hover:bg-slate-900 transition">
-                    Fechar
+                <button id="modal-confirm-btn"
+                    class="px-5 py-2.5 rounded-xl text-white text-sm font-bold shadow-sm transition">
+                    CONFIRMAR
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Modal: Confirmação de Reinício -->
-    <div id="modal-confirmacao"
-        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-6 text-center space-y-4">
-            <div
-                class="w-12 h-12 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto text-2xl">
-                ⚠️
-            </div>
-            <h3 class="text-lg font-bold text-slate-900">Reiniciar o Simulado?</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-                Tem certeza que deseja reiniciar o simulado? Todo o seu progresso, acertos e estatísticas salvas serão
-                apagados definitivamente.
-            </p>
-            <div class="flex gap-3 pt-2">
-                <button onclick="fecharModalConfirmacao()"
-                    class="w-1/2 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-sm transition">
-                    Cancelar
-                </button>
-                <button onclick="confirmarReiniciar()"
-                    class="w-1/2 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-xl text-sm transition shadow">
-                    Sim, Reiniciar
-                </button>
-            </div>
-        </div>
+    <!-- TOAST DE NOTIFICAÇÃO -->
+    <div id="toast-notification"
+        class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-sm font-medium shadow-xl border border-slate-700 fade-in">
+        <span id="toast-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        <span id="toast-text">Operação concluída com sucesso.</span>
     </div>
 
-    <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-auto">
-        <p>Simulado para Concursos Públicos - Teoria Geral do Direito Privado & LINDB</p>
-        <p class="mt-1">Elaborado estritamente com base no conteúdo oficial do material de estudo fornecido.</p>
-    </footer>
-
-    <!-- Script Principal -->
-    <script>
-        // Banco de Dados com exatamente 60 Questões Inéditas baseadas estritamente no PDF fornecido
-        const questoes = [{
-                id: 1,
-                nivel: "Fácil",
-                topico: "LINDB - Revogação",
-                pergunta: "Uma nova lei entra em vigor e revoga integralmente a legislação anterior que tratava do mesmo assunto. De acordo com a LINDB e a doutrina indicada no material de apoio, qual é a denominação correta para essa revogação TOTAL?",
-                alternativas: {
-                    A: "Derrogação.",
-                    B: "Repristinação.",
-                    C: "Ab-rogação.",
-                    D: "Integração."
-                },
-                resposta: "C",
-                explicacao: "A ab-rogação consiste na revogação TOTAL de uma lei. Por outro lado, a derrogação indica a revogação apenas parcial. Macete de memorização: 'ab' = acaba tudo."
-            },
-            {
-                id: 2,
-                nivel: "Fácil",
-                topico: "LINDB - Repristinação",
-                pergunta: "A Lei 'A' foi revogada pela Lei 'B'. Posteriormente, a Lei 'B' veio a ser revogada pela Lei 'C', sem que houvesse qualquer disposição na Lei 'C' a respeito do retorno da Lei 'A'. Segundo o art. 2º, § 3º, da LINDB, o que ocorre com a Lei 'A'?",
-                alternativas: {
-                    A: "A Lei 'A' restaura-se automaticamente por ser mais antiga.",
-                    B: "A Lei 'A' NÃO volta a vigorar, pois a repristinação não ocorre de forma automática.",
-                    C: "A Lei 'A' entra em vacatio legis pelo prazo de 45 dias.",
-                    D: "A Lei 'B' continua vigorando obrigatoriamente por ultraatividade."
-                },
-                resposta: "B",
-                explicacao: "No ordenamento jurídico brasileiro, a repristinação NÃO ocorre automaticamente. Uma lei revogada só volta a vigorar se a lei revogadora subsequente o declarar expressamente."
-            },
-            {
-                id: 3,
-                nivel: "Médio",
-                topico: "LINDB - Lei no Tempo",
-                pergunta: "Ao editar uma nova lei civil com eficácia e aplicação imediata, o legislador deve respeitar garantias fundamentais consagradas no art. 6º da LINDB. Quais são essas três garantias expressas?",
-                alternativas: {
-                    A: "Analogia, costumes e princípios gerais do Direito.",
-                    B: "Fins sociais, bem comum e equidade.",
-                    C: "Ato jurídico perfeito, direito adquirido e coisa julgada.",
-                    D: "Autotutela, autocomposição e heterocomposição."
-                },
-                resposta: "C",
-                explicacao: "O art. 6º da LINDB consagra a regra de que a lei em vigor tem efeito imediato e geral, devendo respeitar obrigatoriamente: o Ato jurídico perfeito, o Direito adquirido e a Coisa julgada (Macete: A + D + C)."
-            },
-            {
-                id: 4,
-                nivel: "Fácil",
-                topico: "LINDB - Aplicação da Lei",
-                pergunta: "O artigo 5º da LINDB estabelece uma diretriz hermenêutica fundamental ao magistrado no momento de aplicar a norma jurídica. Segundo o texto legal, o juiz deve atender precipuamente:",
-                alternativas: {
-                    A: "Aos costumes locais e à jurisprudência dominante dos tribunais.",
-                    B: "Apenas ao sentido literal estrito das palavras do texto normativo.",
-                    C: "Aos fins sociais a que a lei se dirige e às exigências do bem comum.",
-                    D: "À vontade subjetiva e pessoal do legislador que elaborou o projeto."
-                },
-                resposta: "C",
-                explicacao: "Conforme o art. 5º da LINDB, na aplicação da lei, o juiz atenderá aos fins sociais a que ela se dirige e às exigências do bem comum."
-            },
-            {
-                id: 5,
-                nivel: "Fácil",
-                topico: "LINDB - Revogação Parcial",
-                pergunta: "Um diploma legal composto por 30 artigos possui apenas os artigos 20 a 25 revogados por uma nova norma legislativa. Do ponto de vista técnico-jurídico, operou-se o fenômeno da:",
-                alternativas: {
-                    A: "Ab-rogação.",
-                    B: "Derrogação.",
-                    C: "Repristinação.",
-                    D: "Vacatio legis."
-                },
-                resposta: "B",
-                explicacao: "Derrogação é a revogação PARCIAL da lei (revogam-se apenas alguns dispositivos). A ab-rogação seria a revogação total de todo o diploma."
-            },
-            {
-                id: 6,
-                nivel: "Médio",
-                topico: "LINDB - Lei Estrangeira",
-                pergunta: "Em um litígio sob jurisdição brasileira, uma das partes fundamenta suas alegações em um dispositivo de lei estrangeira. O juiz brasileiro declara desconhecer o teor dessa norma. De acordo com o art. 14 da LINDB, qual conduta o magistrado poderá adotar?",
-                alternativas: {
-                    A: "Enviar obrigatoriamente o processo para ser julgado no país de origem.",
-                    B: "Julgar o processo extinto sem resolução do mérito por inviabilidade técnica.",
-                    C: "Exigir de quem invoca a lei estrangeira a prova do seu texto e da sua vigência.",
-                    D: "Aplicar imediatamente a analogia sem oportunizar a comprovação da lei."
-                },
-                resposta: "C",
-                explicacao: "Nos termos do art. 14 da LINDB, se o juiz não conhecer a lei estrangeira invocada, poderá exigir de quem a invoca a prova do texto e da vigência da aludida norma."
-            },
-            {
-                id: 7,
-                nivel: "Médio",
-                topico: "LINDB - Fatos no Exterior",
-                pergunta: "Em relação à prova dos fatos ocorridos em país estrangeiro, o artigo 13 da LINDB determina que ela seja regida pela lei do local em que ocorreu o fato, quanto ao ônus e aos meios de produção. Contudo, o dispositivo faz uma importante ressalva em relação aos tribunais brasileiros. Assinale-a:",
-                alternativas: {
-                    A: "Os tribunais brasileiros são obrigados a aceitar qualquer tipo de prova admitida no exterior.",
-                    B: "Os tribunais brasileiros não admitem provas que a lei brasileira desconheça.",
-                    C: "As provas produzidas no exterior dependem sempre de prévia autorização do Senado Federal.",
-                    D: "O ônus da prova caberá obrigatoriamente ao Ministério Público do Estado."
-                },
-                resposta: "B",
-                explicacao: "O art. 13 da LINDB ressalva expressamente que os tribunais brasileiros não admitem provas que a própria lei brasileira desconheça."
-            },
-            {
-                id: 8,
-                nivel: "Médio",
-                topico: "LINDB - Sentença Estrangeira",
-                pergunta: "A respeito da eficácia de sentença proferida no exterior para execução no Brasil (art. 15 da LINDB), a Constituição Federal atribui atualmente a competência para a homologação dessas decisões a qual órgão judicante?",
-                alternativas: {
-                    A: "Supremo Tribunal Federal (STF).",
-                    B: "Superior Tribunal de Justiça (STJ).",
-                    C: "Tribunal de Justiça do Estado onde for executada.",
-                    D: "Conselho Nacional de Justiça (CNJ)."
-                },
-                resposta: "B",
-                explicacao: "Conforme atualização constitucional indicada no material (art. 105, I, 'i', da CF), a competência para homologação de decisões e sentenças estrangeiras pertence ao Superior Tribunal de Justiça (STJ)."
-            },
-            {
-                id: 9,
-                nivel: "Fácil",
-                topico: "LINDB - Vacatio Legis",
-                pergunta: "A 'vacatio legis' é um conceito técnico fundamental na teoria das normas. Ela é corretamente conceituada como:",
-                alternativas: {
-                    A: "O momento exato em que uma lei é revogada por caducidade.",
-                    B: "A declaração formal de inconstitucionalidade emitida pelo Poder Judiciário.",
-                    C: "O período transcorrido entre a publicação oficial da lei e a sua efetiva entrada em vigor.",
-                    D: "A fase de votação de um projeto de lei pelas casas legislativas."
-                },
-                resposta: "C",
-                explicacao: "Vacatio legis é justamente o intervalo de tempo entre a publicação oficial de uma lei e o momento em que ela entra em vigor e passa a produzir efeitos vinculantes."
-            },
-            {
-                id: 10,
-                nivel: "Médio",
-                topico: "LINDB - Correção do Texto Legal",
-                pergunta: "Considere que uma lei seja oficialmente publicada no Diário Oficial. Todavia, ainda no curso da 'vacatio legis' (antes de sua entrada em vigor), o legislador constata um erro e republica o texto para correção. Nos termos do art. 1º, § 3º, da LINDB, como fica a contagem do prazo de vacância?",
-                alternativas: {
-                    A: "O prazo continua correndo ininterruptamente a contar da primeira publicação.",
-                    B: "A lei é tida como nula e um novo projeto de lei deve ser reapresentado.",
-                    C: "O prazo relativo às partes corrigidas começa a correr a partir da nova publicação.",
-                    D: "A correção é considerada uma lei nova totalmente independente."
-                },
-                resposta: "C",
-                explicacao: "Segundo o art. 1º, § 3º, da LINDB, as correções do texto de lei já publicada, ocorridas antes de entrar em vigor, consideram-se nova publicação (o prazo recomeça a contar da nova publicação)."
-            },
-            {
-                id: 11,
-                nivel: "Fácil",
-                topico: "Direito Público x Direito Privado",
-                pergunta: "A dicotomia entre Direito Público e Direito Privado é clássica na ciência jurídica. Aponte a alternativa que apresenta NÚCLEOS TRADICIONAIS do Direito Privado:",
-                alternativas: {
-                    A: "Direito Constitucional e Direito Penal.",
-                    B: "Direito Tributário e Direito Administrativo.",
-                    C: "Direito Civil e Direito Empresarial.",
-                    D: "Direito Processual Civil e Direito Ambiental."
-                },
-                resposta: "C",
-                explicacao: "Conforme o material de estudo, o Direito Privado tem como núcleos tradicionais o Direito Civil e o Direito Empresarial, enquanto o Direito Público disciplina ramos como Constitucional, Administrativo, Tributário e Penal."
-            },
-            {
-                id: 12,
-                nivel: "Fácil",
-                topico: "Resolução de Conflitos",
-                pergunta: "Dentre as formas de resolução de conflitos, a 'autotutela' caracteriza-se precipuamente por:",
-                alternativas: {
-                    A: "Uma das partes impor diretamente a sua pretensão à outra, sendo medida excepcional que depende de autorização jurídica.",
-                    B: "Ser a atuação de um terceiro imparcial investido de autoridade para impor uma decisão vinculante.",
-                    C: "Um procedimento estritamente consensual conduzido sempre por um juiz estatal.",
-                    D: "Uma forma de mediação comunitária realizada exclusivamente em cartórios."
-                },
-                resposta: "A",
-                explicacao: "Na autotutela, uma das partes impõe diretamente a sua pretensão sobre a outra. Ela é excepcional e exige prévia autorização legal (ex: legítima defesa da posse)."
-            },
-            {
-                id: 13,
-                nivel: "Fácil",
-                topico: "Resolução de Conflitos",
-                pergunta: "Compreendem formas autocompositivas de resolução de controvérsias aquelas em que as próprias partes constroem a solução. Aponte a alternativa que contempla SOMENTE métodos de autocomposição:",
-                alternativas: {
-                    A: "Arbitragem, jurisdição estatal e autotutela.",
-                    B: "Jurisdição estatal, negociação e arbitragem.",
-                    C: "Autotutela, conciliação e processo administrativo.",
-                    D: "Negociação, conciliação e mediação."
-                },
-                resposta: "D",
-                explicacao: "A autocomposição engloba a negociação, a conciliação e a mediação. Nesses métodos, a solução depende do consenso e da construção direta entre as partes."
-            },
-            {
-                id: 14,
-                nivel: "Fácil",
-                topico: "Resolução de Conflitos",
-                pergunta: "Diferenciando-se da autocomposição, a 'heterocomposição' pressupõe que a solução da disputa seja decidida por um terceiro. Quais são os dois exemplos clássicos de heterocomposição estudados?",
-                alternativas: {
-                    A: "Negociação e mediação.",
-                    B: "Conciliação e arbitragem.",
-                    C: "Autotutela e jurisdição estatal.",
-                    D: "Jurisdição estatal e arbitragem."
-                },
-                resposta: "D",
-                explicacao: "Na heterocomposição, um terceiro decide o conflito de forma vinculante. Os dois exemplos típicos apresentados no material são a jurisdição estatal e a arbitragem."
-            },
-            {
-                id: 15,
-                nivel: "Médio",
-                topico: "Direito Privado Contemporâneo",
-                pergunta: "Na evolução histórica do Direito Privado estudada na disciplina, a autonomia privada deixou de ser vista como uma liberdade absoluta. A sequência histórica correta dos modelos de Estado estudados é:",
-                alternativas: {
-                    A: "Estado Liberal → Estado Social → Estado Constitucional.",
-                    B: "Estado Social → Estado Liberal → Estado Absolutista.",
-                    C: "Estado Constitucional → Estado Feudal → Estado Liberal.",
-                    D: "Estado Totalitário → Estado Liberal → Estado Social."
-                },
-                resposta: "A",
-                explicacao: "A evolução do Direito Privado passou sucessivamente pelo Estado Liberal (liberdade quase ilimitada), Estado Social (intervenção e proteção) e culminou no Estado Constitucional contemporâneo."
-            },
-            {
-                id: 16,
-                nivel: "Fácil",
-                topico: "Direito Privado Contemporâneo",
-                pergunta: "De acordo com a fórmula sintética de memorização do Direito Privado Moderno constante no material de revisão, o Direito Privado contemporâneo resulta da combinação entre:",
-                alternativas: {
-                    A: "Autonomia privada + limites jurídicos + valores constitucionais.",
-                    B: "Livre mercado absoluto + ausência de leis + vontade soberana.",
-                    C: "Decisões judiciais puras + rigidez legislativa + autotutela.",
-                    D: "Soberania do Estado + revogação de contratos + bons costumes."
-                },
-                resposta: "A",
-                explicacao: "A fórmula de memorização apresentada é: 'Direito Privado moderno = autonomia privada + limites jurídicos + valores constitucionais'."
-            },
-            {
-                id: 17,
-                nivel: "Fácil",
-                topico: "LINDB - Conceito",
-                pergunta: "A Lei de Introdução às Normas do Direito Brasileiro (LINDB) é classificada doutrinariamente como uma 'norma de sobredireito' (ou norma sobre normas). Isso se deve ao fato de que ela:",
-                alternativas: {
-                    A: "Garante aposentadoria exclusiva para magistrados e promotores de justiça.",
-                    B: "Substitui integralmente a Constituição Federal em matérias penais e tributárias.",
-                    C: "Trata unicamente sobre a criação de novos municípios no território nacional.",
-                    D: "Estabelece regras gerais sobre vigência, obrigatoriedade, revogação, interpretação e aplicação de outras normas."
-                },
-                resposta: "D",
-                explicacao: "A LINDB é chamada norma de sobredireito porque serve para disciplinar a elaboração, vigência, interpretação e aplicação de todas as demais normas do sistema jurídico."
-            },
-            {
-                id: 18,
-                nivel: "Médio",
-                topico: "LINDB - Dimensões",
-                pergunta: "O material de estudo organiza os dispositivos da LINDB em três dimensões didáticas de análise. Quais são essas três dimensões?",
-                alternativas: {
-                    A: "TEMPO, MENTE e ESPAÇO.",
-                    B: "FATO, VALOR e NORMA.",
-                    C: "SISTEMA, PROCESSO e EXECUÇÃO.",
-                    D: "PASSADO, PRESENTE e FUTURO."
-                },
-                resposta: "A",
-                explicacao: "A LINDB é estruturada nas dimensões: TEMPO (vigência e revogação), MENTE (interpretação e integração de lacunas) e ESPAÇO (conflito de leis e aplicação de direito internacional)."
-            },
-            {
-                id: 19,
-                nivel: "Fácil",
-                topico: "LINDB - Vacatio Legis no Brasil",
-                pergunta: "Salvo disposição legal em contrário, qual é o prazo da 'vacatio legis' para que uma lei brasileira publicada entre em vigor no território nacional, segundo a regra geral do art. 1º da LINDB?",
-                alternativas: {
-                    A: "30 dias após a aprovação pelo Congresso.",
-                    B: "45 dias após a sua publicação oficial.",
-                    C: "3 meses a contar da assinatura presidencial.",
-                    D: "Imediatamente no dia da promulgação."
-                },
-                resposta: "B",
-                explicacao: "Nos termos do art. 1º da LINDB, salvo disposição em contrário, a lei começa a vigorar em todo o país 45 dias depois de oficialmente publicada."
-            },
-            {
-                id: 20,
-                nivel: "Médio",
-                topico: "LINDB - Vacatio Legis no Exterior",
-                pergunta: "Quando for admitida a obrigatoriedade da lei brasileira em Estados estrangeiros, a regra geral contida no art. 1º, § 1º, da LINDB estabelece que a vigência iniciará em quanto tempo após a publicação oficial?",
-                alternativas: {
-                    A: "45 dias.",
-                    B: "60 dias.",
-                    C: "6 meses.",
-                    D: "3 meses."
-                },
-                resposta: "D",
-                explicacao: "Nos termos do art. 1º, § 1º, da LINDB, nos Estados estrangeiros, a obrigatoriedade da lei brasileira, quando admitida, se inicia 3 meses depois de publicada."
-            },
-            {
-                id: 21,
-                nivel: "Fácil",
-                topico: "LINDB - Ciclo Normativo",
-                pergunta: "Aponte a alternativa que descreve a SEQUÊNCIA ESSENCIAL do surgimento e eficácia do texto normativo prevista no estudo da LINDB:",
-                alternativas: {
-                    A: "PUBLICAÇÃO → VACATIO LEGIS → VIGÊNCIA → OBRIGATORIEDADE.",
-                    B: "VIGÊNCIA → OBRIGATORIEDADE → VACATIO LEGIS → PUBLICAÇÃO.",
-                    C: "VACATIO LEGIS → PUBLICAÇÃO → REVOGAÇÃO → VIGÊNCIA.",
-                    D: "OBRIGATORIEDADE → REVOGAÇÃO → PUBLICAÇÃO → REPRISTINAÇÃO."
-                },
-                resposta: "A",
-                explicacao: "A sequência lógica é: primeiro ocorre a Publicação oficial; depois o transcurso da Vacatio Legis; em seguida a entrada em Vigência; e por fim gera a Obrigatoriedade legal perante todos."
-            },
-            {
-                id: 22,
-                nivel: "Médio",
-                topico: "LINDB - Correção Após Vigência",
-                pergunta: "Imagine que uma lei entre em vigor em determinado dia. Um mês após estar plenamente em vigor, o legislador publica uma correção no seu texto original. De acordo com o art. 1º, § 4º, da LINDB, essa correção realizada APÓS a entrada em vigor será considerada:",
-                alternativas: {
-                    A: "Um simples erro material que retroage à data inicial.",
-                    B: "Uma modificação nula sem qualquer valor normativo.",
-                    C: "Uma interpretação autêntica que restabelece a vacatio anterior.",
-                    D: "Lei nova."
-                },
-                resposta: "D",
-                explicacao: "O art. 1º, § 4º, da LINDB expressa que as correções promovidas em texto de lei DEPOIS que esta já tiver entrado em vigor são consideradas, para todos os efeitos, como LEI NOVA."
-            },
-            {
-                id: 23,
-                nivel: "Fácil",
-                topico: "LINDB - Obrigatoriedade",
-                pergunta: "O artigo 3º da LINDB consagra um princípio basilar da ordem jurídica em relação ao cumprimento das normas. Esse artigo dispõe categoricamente que:",
-                alternativas: {
-                    A: "Ninguém se escusa de cumprir a lei, alegando que não a conhece.",
-                    B: "O cidadão analfabeto está isento de cumprir leis civis complexas.",
-                    C: "A lei somente obriga quem tiver conhecimento formal atestado por cartório.",
-                    D: "O desconhecimento de leis recentes afasta a aplicação de penalidades contratuais."
-                },
-                resposta: "A",
-                explicacao: "O art. 3º da LINDB prevê a ficção jurídica de que ninguém pode deixar de cumprir a lei alegando o seu desconhecimento, garantindo a eficácia do ordenamento."
-            },
-            {
-                id: 24,
-                nivel: "Médio",
-                topico: "LINDB - Revogação Tácita",
-                pergunta: "Ocorre a revogação TÁCITA de uma lei anterior quando a nova legislação:",
-                alternativas: {
-                    A: "Contém um artigo final declarando expressamente: 'revogam-se as disposições em contrário'.",
-                    B: "É incompatível com a lei anterior ou regula inteiramente a matéria que era tratada pela lei antiga.",
-                    C: "É declarada inconstitucional pelo Supremo Tribunal Federal em sede de liminar.",
-                    D: "Completa o seu período estipulado de vigência temporária prescrevendo de pleno direito."
-                },
-                resposta: "B",
-                explicacao: "A revogação é tácita quando a nova norma não declara expressamente a revogação, mas apresenta incompatibilidade com a anterior ou disciplina inteiramente a matéria antes por ela tratada (art. 2º, § 1º)."
-            },
-            {
-                id: 25,
-                nivel: "Fácil",
-                topico: "LINDB - Revogação Expressa",
-                pergunta: "Diferenciando-se das hipóteses de revogação por incompatibilidade, a revogação EXPRESSA ocorre no momento em que:",
-                alternativas: {
-                    A: "O juiz afasta a norma em um caso concreto com base na equidade.",
-                    B: "A norma perde sua eficácia pelo desuso da população.",
-                    C: "O texto da nova lei declara abertamente e textualmente a revogação da lei anterior.",
-                    D: "A lei antiga deixa de ter correspondência com a moralidade média da sociedade."
-                },
-                resposta: "C",
-                explicacao: "Na revogação expressa, o próprio texto da lei nova expressa e categoricamente declara qual norma ou dispositivo anterior está sendo revogado."
-            },
-            {
-                id: 26,
-                nivel: "Fácil",
-                topico: "LINDB - Ab-rogação vs Derrogação",
-                pergunta: "Para memorização rápida dos conceitos de ab-rogação e derrogação, o material didático fornece o seguinte macete explicativo:",
-                alternativas: {
-                    A: "ab = acaba tudo (revogação total) | der = derruba parte (revogação parcial).",
-                    B: "ab = abrange tudo | der = deroga atos administrativos.",
-                    C: "ab = anula benefícios | der = derruba a Constituição.",
-                    D: "ab = afasta costumes | der = derroga direito adquirido."
-                },
-                resposta: "A",
-                explicacao: "O macete fornecido no material de revisão para fixação imediata é: 'ab = acaba tudo' (ab-rogação/total) e 'der = derruba parte' (derrogação/parcial)."
-            },
-            {
-                id: 27,
-                nivel: "Médio",
-                topico: "LINDB - Lei Geral x Lei Especial",
-                pergunta: "A respeito da convivência entre leis gerais e especiais no tempo, o art. 2º, § 2º, da LINDB preceitua que a simples edição de uma lei nova geral ou especial diversa:",
-                alternativas: {
-                    A: "Revoga automaticamente todas as leis especiais anteriores sobre a matéria.",
-                    B: "Não implica, por si só, revogação nem modificação da lei anterior já existente.",
-                    C: "Torna a lei anterior nula no prazo estipulado de 30 dias.",
-                    D: "Gera a repristinação imediata dos decretos do Poder Executivo."
-                },
-                resposta: "B",
-                explicacao: "Nos termos do art. 2º, § 2º, da LINDB, a lei nova geral ou especial não revoga nem modifica a lei anterior pela simples coexistência, salvo se houver revogação expressa ou incompatibilidade absoluta."
-            },
-            {
-                id: 28,
-                nivel: "Fácil",
-                topico: "LINDB - Repristinação",
-                pergunta: "Entende-se tecnicamente por 'repristinação' da norma jurídica o fenômeno de:",
-                alternativas: {
-                    A: "Suspensão temporária dos efeitos de uma lei por ato sumário do Presidente da República.",
-                    B: "Modificação do texto de uma norma por intermédio de medida provisória urgente.",
-                    C: "Extinção imediata de uma lei sem a necessidade de promulgação de nova norma.",
-                    D: "Retorno à vigência de uma lei anteriormente revogada, em razão da revogação da lei que a havia revogado."
-                },
-                resposta: "D",
-                explicacao: "Repristinação é a restauração da vigência de uma lei revogada devido à revogação da lei revogadora. Lembre-se: ela só ocorre se houver previsão expressa."
-            },
-            {
-                id: 29,
-                nivel: "Médio",
-                topico: "LINDB - Repristinação Expressa",
-                pergunta: "A Lei 'X' revogou a Lei 'Y'. Posteriormente, surge a Lei 'Z' revogando a Lei 'X' e contendo uma cláusula declaratória afirmando expressamente: 'fica restaurada a vigência da Lei Y'. Nesse caso hipotético:",
-                alternativas: {
-                    A: "A Lei 'Y' volta a vigorar válidada pela cláusula expressa de repristinação.",
-                    B: "A Lei 'Y' não pode retornar sob hipótese alguma por proibição constitucional absoluta.",
-                    C: "O juiz deverá submeter o caso à arbitragem obrigatória.",
-                    D: "Ocorre a caducidade retroativa da Lei 'Z'."
-                },
-                resposta: "A",
-                explicacao: "Embora a repristinação AUTOMÁTICA seja proibida na LINDB, se houver 'disposição em contrário' (previsão expressa na lei nova permitindo o retorno), a lei antiga voltará a vigorar validamente."
-            },
-            {
-                id: 30,
-                nivel: "Fácil",
-                topico: "LINDB - Lacunas e Integração",
-                pergunta: "De acordo com o art. 4º da LINDB, quando a lei for OMISSA (existência de lacuna), o magistrado deverá decidir a controvérsia utilizando, no plano de integração, os seguintes mecanismos institucionais:",
-                alternativas: {
-                    A: "Doutrina majoritária, decisões administrativas e vontade das partes.",
-                    B: "Analogia, costumes e princípios gerais de Direito.",
-                    C: "Constituição Federal, códigos estaduais e regulamentos municipais.",
-                    D: "Jurisprudência comparada, direito estrangeiro e equidade pura."
-                },
-                resposta: "B",
-                explicacao: "O art. 4º da LINDB fixa os instrumentos de integração na ausência/omissão da lei: 'Quando a lei for omissa, o juiz decidirá o caso de acordo com a analogia, os costumes e os princípios gerais de direito'."
-            },
-            {
-                id: 31,
-                nivel: "Médio",
-                topico: "LINDB - Costumes na Integração",
-                pergunta: "No contexto da integração do direito por omissão da lei (art. 4º da LINDB), os 'costumes' caracterizam-se tecnicamente como:",
-                alternativas: {
-                    A: "A opinião individual sustentada por juristas em artigos acadêmicos.",
-                    B: "As sentenças reiteradas do Supremo Tribunal Federal sobre matéria constitucional.",
-                    C: "Regras internacionais estabelecidas por tratados multilaterais.",
-                    D: "Práticas sociais reiteradas, constantes e reconhecidas juridicamente como obrigatórias."
-                },
-                resposta: "D",
-                explicacao: "Os costumes jurídicos resultam de uma prática uniforme, geral e reiterada pela sociedade ao longo do tempo com a convicção social de sua obrigatoriedade jurídica."
-            },
-            {
-                id: 32,
-                nivel: "Fácil",
-                topico: "LINDB - Analogia na Integração",
-                pergunta: "O recurso à 'analogia' para suprir lacunas do ordenamento jurídico (art. 4º da LINDB) consiste em:",
-                alternativas: {
-                    A: "Utilizar a solução prevista no ordenamento para um caso semelhante ao caso omisso sem norma específica.",
-                    B: "Aplicar a penalidade mais severa estipulada no Código Penal por extensão.",
-                    C: "Criar uma nova regra jurídica geral válida com eficácia erga omnes.",
-                    D: "Consultar a intenção do autor do projeto de lei durante a tramitação parlamentar."
-                },
-                resposta: "A",
-                explicacao: "Analogia consiste na aplicação da solução legal prevista para um caso similar diante da ausência de norma específica para o conflito submetido à decisão."
-            },
-            {
-                id: 33,
-                nivel: "Médio",
-                topico: "LINDB - Art. 4º x Art. 5º",
-                pergunta: "Qual é a distinção funcional essencial apontada na doutrina e no material didático entre a aplicação do artigo 4º e do artigo 5º da LINDB?",
-                alternativas: {
-                    A: "O art. 4º aplica-se aos crimes graves; o art. 5º aplica-se aos contratos bancários.",
-                    B: "O art. 4º volta-se à INTEGRAÇÃO diante da omissão da lei; o art. 5º volta-se à ORIENTAÇÃO para a aplicação e interpretação da lei existente.",
-                    C: "O art. 4º trata de regras internacionais; o art. 5º trata exclusivamente da declaração de caducidade.",
-                    D: "O art. 4º e o art. 5º possuem conteúdo idêntico e tratam das mesmas hipóteses de revogação."
-                },
-                resposta: "B",
-                explicacao: "Não se deve confundir: o art. 4º trata da integração de lacunas normativas (quando a lei é omissa), ao passo que o art. 5º estabelece balizas hermenêuticas para interpretar e aplicar as leis vigentes."
-            },
-            {
-                id: 34,
-                nivel: "Fácil",
-                topico: "LINDB - Bens Sociais",
-                pergunta: "Ao prescrever que o julgador deve guiar-se pelas exigências do 'bem comum' (art. 5º da LINDB), a legislação impõe ao magistrado a consideração de qual dimensão?",
-                alternativas: {
-                    A: "Preservação da vontade privada egoísta de apenas um dos contratantes.",
-                    B: "Garantia de rentabilidade financeira máxima em prol das concessionárias públicas.",
-                    C: "Anulação de todos os tributos federais incidentes sobre insumos da saúde.",
-                    D: "Valores éticos, sociais e coletivos que assegurem a convivência harmônica e o interesse geral."
-                },
-                resposta: "D",
-                explicacao: "O bem comum refere-se ao conjunto de valores e condições que promovem o bem-estar coletivo, a justiça distributiva e a convivência harmônica na sociedade."
-            },
-            {
-                id: 35,
-                nivel: "Médio",
-                topico: "LINDB - Efeito Imediato da Lei",
-                pergunta: "Nos termos do artigo 6º da LINDB, a lei nova entra em vigor gerando efeito de qual natureza para as relações jurídicas?",
-                alternativas: {
-                    A: "Efeito imediato e geral.",
-                    B: "Efeito retroativo irrestrito que desfaz todos os contratos do passado.",
-                    C: "Efeito restrito exclusivamente a litígios já ajuizados perante o Poder Judiciário.",
-                    D: "Efeito diferido facultativo condicionado ao pagamento de taxa judicial."
-                },
-                resposta: "A",
-                explicacao: "A norma do art. 6º da LINDB dispõe expressamente: 'A Lei em vigor terá efeito imediato e geral', vinculando os fatos ocorridos a partir de sua vigência."
-            },
-            {
-                id: 36,
-                nivel: "Fácil",
-                topico: "LINDB - Ato Jurídico Perfeito",
-                pergunta: "Segundo a definição legal disposta no art. 6º, § 1º, da LINDB, considera-se 'Ato Jurídico Perfeito':",
-                alternativas: {
-                    A: "Aquele contrato que foi objeto de escritura pública celebrada no exterior com firma reconhecida.",
-                    B: "Aquele ato já consumado segundo a lei vigente ao tempo em que foi realizado.",
-                    C: "Aquele negócio jurídico que ainda vai cumprir suas condições no futuro.",
-                    D: "Aquele ato impugnado judicialmente antes do trânsito em julgado."
-                },
-                resposta: "B",
-                explicacao: "Ato jurídico perfeito é aquele já totalmente consumado de acordo com a lei vigente na época em que se efetuou, estando imune às alterações legais posteriores."
-            },
-            {
-                id: 37,
-                nivel: "Médio",
-                topico: "LINDB - Direito Adquirido",
-                pergunta: "O conceito legal de 'Direito Adquirido' (art. 6º, § 2º, da LINDB) abrange aquele direito que:",
-                alternativas: {
-                    A: "Ainda depende de um evento futuro e incerto para ser exercido pelo seu titular.",
-                    B: "Trata-se de uma mera expectativa de direito sujeita à aprovação de regulamento.",
-                    C: "Foi concedido por promessa verbal sem respaldo no texto normativo vigente.",
-                    D: "O seu titular, ou alguém por ele, já pode exercer, por ter preenchido todos os requisitos legais previstos sob a lei anterior."
-                },
-                resposta: "D",
-                explicacao: "Consideram-se adquiridos os direitos que o seu titular já pode exercer, bem como aqueles cujo início do exercício tenha termo pré-fixado ou condição preestabelecida inalterável."
-            },
-            {
-                id: 38,
-                nivel: "Fácil",
-                topico: "LINDB - Coisa Julgada",
-                pergunta: "Conforme disposto no art. 6º, § 3º, da LINDB, entende-se por 'Coisa Julgada':",
-                alternativas: {
-                    A: "A decisão judicial da qual já não caiba mais recurso.",
-                    B: "Qualquer parecer emitido pela Advocacia-Geral da União.",
-                    C: "A sentença proferida em primeira instância pendente de apelação.",
-                    D: "A conciliação firmada informalmente entre vizinhos sem homologação."
-                },
-                resposta: "A",
-                explicacao: "Chama-se coisa julgada ou caso julgado a decisão judicial de que já não caiba recurso, tornando a matéria imutável e indiscutível."
-            },
-            {
-                id: 39,
-                nivel: "Fácil",
-                topico: "LINDB - Mnemônico do Art. 6º",
-                pergunta: "Para fixação do conteúdo do artigo 6º da LINDB referente às proteções contra a aplicação retroativa prejudicial da lei nova, qual o macete de letras indicado no material de revisão?",
-                alternativas: {
-                    A: "Art. 6º = X + Y + Z.",
-                    B: "Art. 6º = A + D + C (Ato jurídico perfeito + Direito adquirido + Coisa julgada).",
-                    C: "Art. 6º = L + I + N (Lei + Integração + Norma).",
-                    D: "Art. 6º = R + E + P (Revogação + Eficácia + Prova)."
-                },
-                resposta: "B",
-                explicacao: "O macete essencial trazido no material didático é 'Art. 6º = A + D + C', sintetizando os três pilares de proteção irretroativa."
-            },
-            {
-                id: 40,
-                nivel: "Médio",
-                topico: "LINDB - Prova de Fatos no Exterior",
-                pergunta: "De acordo com o art. 13 da LINDB, os negócios celebrados no exterior que produzam efeitos no Brasil serão provados em juízo no tocante ao ônus e aos meios de prova segundo:",
-                alternativas: {
-                    A: "A lei do foro brasileiro em qualquer situação, sem exceções.",
-                    B: "A legislação vigente no Estado do Vaticano por tradição de direito romano.",
-                    C: "A escolha arbitrária feita unilateralmente pelo autor da petição inicial.",
-                    D: "A lei que vigorar no país em que o fato ocorreu."
-                },
-                resposta: "D",
-                explicacao: "O art. 13 da LINDB estatui que a prova dos fatos ocorridos em país estrangeiro rege-se pela lei que nele vigorar quanto ao ônus e aos meios de produzir a prova (respeitadas as proibições da lei brasileira)."
-            },
-            {
-                id: 41,
-                nivel: "Fácil",
-                topico: "LINDB - Mnemônico Arts. 13, 14 e 15",
-                pergunta: "Para memorizar com facilidade a sequência temática dos artigos 13, 14 e 15 da LINDB (Direito Internacional Privado), o esquema didático do estudo indica a seguinte fórmula:",
-                alternativas: {
-                    A: "Art. 13 = FATO estrangeiro → Art. 14 = LEI estrangeira → Art. 15 = SENTENÇA estrangeira.",
-                    B: "Art. 13 = LEI estrangeira → Art. 14 = SENTENÇA estrangeira → Art. 15 = FATO estrangeiro.",
-                    C: "Art. 13 = CONTRATO → Art. 14 = CASAMENTO → Art. 15 = ADOÇÃO.",
-                    D: "Art. 13 = PENAL → Art. 14 = CIVIL → Art. 15 = TRIBUTÁRIO."
-                },
-                resposta: "A",
-                explicacao: "A sequência pedagógica do material resume: Art. 13 = FATO estrangeiro; Art. 14 = LEI estrangeira (prova de texto/vigência); Art. 15 = SENTENÇA estrangeira (requisitos de homologação)."
-            },
-            {
-                id: 42,
-                nivel: "Médio",
-                topico: "LINDB - Sentença Estrangeira e Requisitos",
-                pergunta: "Entre os requisitos tradicionais inscritos no artigo 15 da LINDB para que uma sentença proferida no estrangeiro tenha eficácia ou execução no Brasil, NÃO se inclui:",
-                alternativas: {
-                    A: "Ter sido proferida por autoridade competente no exterior.",
-                    B: "Terem sido as partes citadas ou ter-se verificado legalmente a revelia.",
-                    C: "Ter a decisão passado em julgado e estar revestida das formalidades necessárias no lugar de origem.",
-                    D: "Estar o texto redigido exclusivamente em língua inglesa sem necessidade de tradução oficial."
-                },
-                resposta: "D",
-                explicacao: "É requisito obrigatório que a sentença estrangeira esteja traduzida por intérprete autorizado para produzir efeitos legais no Brasil."
-            },
-            {
-                id: 43,
-                nivel: "Fácil",
-                topico: "Direito Público e Privado",
-                pergunta: "Dentre os ramos jurídicos abaixo elencados, assinale aquele que se enquadra categoricamente no campo do DIREITO PÚBLICO:",
-                alternativas: {
-                    A: "Direito Civil.",
-                    B: "Direito Empresarial.",
-                    C: "Direito do Consumidor puro de natureza privada.",
-                    D: "Direito Tributário."
-                },
-                resposta: "D",
-                explicacao: "Conforme o material de estudo, exemplos clássicos de Direito Público incluem Direito Constitucional, Administrativo, Tributário e Penal."
-            },
-            {
-                id: 44,
-                nivel: "Médio",
-                topico: "Resolução de Conflitos - Comparativo",
-                pergunta: "Assinale a alternativa que expressa corretamente a DIFERENÇA ESSENCIAL entre a autocomposição e a heterocomposição nos meios de resolução de controvérsias:",
-                alternativas: {
-                    A: "Na autocomposição a solução depende do consenso das partes; na heterocomposição um terceiro decide o conflito.",
-                    B: "Na autocomposição um juiz impõe a pena; na heterocomposição o réu decide se cumpre a sentença.",
-                    C: "A autocomposição é proibida no Brasil; a heterocomposição é facultativa.",
-                    D: "A heterocomposição restringe-se à arbitragem, não incluindo a jurisdição estatal do Poder Judiciário."
-                },
-                resposta: "A",
-                explicacao: "A diferença nuclear explicitada no estudo é: na autocomposição, a solução nasce do consenso dos litigantes; na heterocomposição, a controvérsia é resolvida por imposição de decisão de um terceiro."
-            },
-            {
-                id: 45,
-                nivel: "Fácil",
-                topico: "Direito Privado Contemporâneo",
-                pergunta: "No contexto do Direito Privado contemporâneo, é correto afirmar que o princípio da 'autonomia privada':",
-                alternativas: {
-                    A: "Garante poder ilimitado para as partes contratarem qualquer prestação sem qualquer freio estatal.",
-                    B: "Convive harmoniosamente com limites legais, boa-fé, função social e valores constitucionais.",
-                    C: "Foi abolido totalmente do ordenamento pelo Estado Constitucional.",
-                    D: "Aplica-se unicamente para os contratos celebrados por entes públicos."
-                },
-                resposta: "B",
-                explicacao: "No Direito Privado moderno, a autonomia privada não é ilimitada: ela atua em consonância com os limites normativos, a boa-fé objetiva, a função social dos contratos e a tábua de valores constitucionais."
-            },
-            {
-                id: 46,
-                nivel: "Médio",
-                topico: "LINDB - Integração Ordem Legal",
-                pergunta: "Quando a lei é omissa, o juiz deve buscar a solução jurídica mediante a aplicação dos meios de integração do art. 4º da LINDB. Assinale a alternativa que indica a ORDEM de prioridade estabelecida pelo legislador:",
-                alternativas: {
-                    A: "1º Princípios Gerais → 2º Costumes → 3º Analogia.",
-                    B: "1º Equidade → 2º Doutrina → 3º Jurisprudência.",
-                    C: "1º Costumes → 2º Analogia → 3º Princípios Gerais.",
-                    D: "1º Analogia → 2º Costumes → 3º Princípios Gerais de Direito."
-                },
-                resposta: "D",
-                explicacao: "A ordem disposta textualmente no artigo 4º da LINDB é: 1º Analogia; 2º Costumes; 3º Princípios Gerais de Direito."
-            },
-            {
-                id: 47,
-                nivel: "Fácil",
-                topico: "Resolução de Conflitos - Conciliação e Mediação",
-                pergunta: "A conciliação e a mediação são formas autocompositivas de resolução de conflitos. A características comum fundamental de ambas é que:",
-                alternativas: {
-                    A: "A solução do conflito depende do consenso e da aceitação voluntária das partes.",
-                    B: "O mediador profere uma sentença arbitral sem possibilidade de recurso.",
-                    C: "Exigem a aplicação direta e exclusiva da autotutela armada.",
-                    D: "São praticadas sem a presença do terceiro facilitador."
-                },
-                resposta: "A",
-                explicacao: "Como formas de autocomposição, tanto a conciliação quanto a mediação têm na voluntariedade e no consenso das partes a base essencial da solução."
-            },
-            {
-                id: 48,
-                nivel: "Médio",
-                topico: "LINDB - Eficácia no Espaço",
-                pergunta: "A dimensão 'ESPAÇO' da LINDB, estudada na terceira parte da estrutura normativa, cuida precipuamente de institutos jurídicos ligados a:",
-                alternativas: {
-                    A: "Prazos de prescrição e decadência tributária no Brasil.",
-                    B: "Conflitos de leis no espaço e regras de Direito Internacional Privado.",
-                    C: "Regras de direito autoral de obras digitais.",
-                    D: "Formas de nomeação de ministros dos tribunais superiores."
-                },
-                resposta: "B",
-                explicacao: "A dimensão ESPAÇO engloba a solução para conflitos de normas no espaço e os princípios determinantes do Direito Internacional Privado."
-            },
-            {
-                id: 49,
-                nivel: "Fácil",
-                topico: "LINDB - Conceito de Lacuna",
-                pergunta: "A necessidade de utilização da analogia, dos costumes e dos princípios gerais do direito surge no ordenamento jurídico diante da constatação de uma:",
-                alternativas: {
-                    A: "Ab-rogação compulsória de todos os códigos vigentes.",
-                    B: "Inconstitucionalidade material declarada pelo Senado.",
-                    C: "Sentença estrangeira não homologada pelo STJ.",
-                    D: "Lacuna ou omissão do texto da lei em relação ao caso concreto."
-                },
-                resposta: "D",
-                explicacao: "A integração normativo-judiciária só tem cabimento quando há omissão/lacuna na lei para reger a situação posta em julgamento."
-            },
-            {
-                id: 50,
-                nivel: "Médio",
-                topico: "LINDB - Irretroatividade da Lei Nova",
-                pergunta: "Determinada lei prevê um benefício isencional para certo contrato celebrado até maio. Em junho, uma nova lei revoga a norma e passa a cobrar imposto. Contratos integralmente quitados em abril sob a vigência da norma isentiva não podem ser cobrados retroativamente pela nova lei, pois estão protegidos pelo:",
-                alternativas: {
-                    A: "Princípio da repristinação jurisprudencial.",
-                    B: "Mecanismo da derrogação temporária.",
-                    C: "Ato jurídico perfeito.",
-                    D: "Foro de eleição internacional."
-                },
-                resposta: "C",
-                explicacao: "Como os contratos foram integralmente celebrados e cumpridos na vigência da norma revogada, constituem ato jurídico perfeito (art. 6º da LINDB) intangível por norma posterior."
-            },
-            {
-                id: 51,
-                nivel: "Fácil",
-                topico: "LINDB - Vacatio Legis e Publicação",
-                pergunta: "Em relação ao período de 'vacatio legis', assinale a assertiva correta:",
-                alternativas: {
-                    A: "Enquanto a lei está no período de vacatio legis, ela já obriga todos os cidadãos à sua imediata observância.",
-                    B: "Uma lei em vacatio legis é considerada uma lei anulada.",
-                    C: "Durante a vacatio legis, a lei já foi publicada, mas ainda aguarda a data de sua entrada em vigor para produzir efeitos.",
-                    D: "A vacatio legis é de 45 dias para leis publicadas no exterior e de 3 meses para leis no Brasil."
-                },
-                resposta: "C",
-                explicacao: "Durante o período de vacatio legis, a norma já existe e está publicada, porém seus efeitos permanecem suspensos até o atingimento do termo final vacacional."
-            },
-            {
-                id: 52,
-                nivel: "Médio",
-                topico: "LINDB - Continuidade da Lei",
-                pergunta: "O artigo 2º, caput, da LINDB consagra o princípio da continuidade da lei. De acordo com o texto legal, salvo se for destinada a vigência temporária, a lei vigora:",
-                alternativas: {
-                    A: "Pelo prazo improrrogável de até cinco anos da publicação.",
-                    B: "Apenas enquanto o governante que a sancionou permanecer no cargo.",
-                    C: "Até que outra lei a modifique ou a revogue.",
-                    D: "Até que a sociedade decida em plebiscito revogá-la."
-                },
-                resposta: "C",
-                explicacao: "Pelo princípio da continuidade normativo-temporal, 'não destinada à vigência temporária, a lei permanece em vigor até que outra a modifique ou revogue' (art. 2º, caput)."
-            },
-            {
-                id: 53,
-                nivel: "Fácil",
-                topico: "LINDB - Casos Práticos de Derrogação",
-                pergunta: "A aprovação do Código Civil de 2002 revogou totalmente o Código Civil de 1916 (ab-rogação). Contudo, manteve vigentes alguns artigos esparsos da Lei do Comércio Marítimo. Quando uma nova norma extingue apenas PARTE de outro diploma normativo, verifica-se:",
-                alternativas: {
-                    A: "Ab-rogação do diploma remanescente.",
-                    B: "Vacatio legis definitiva.",
-                    C: "Derrogação.",
-                    D: "Inexistência de efeito jurídico."
-                },
-                resposta: "C",
-                explicacao: "A revogação de dispositivos pontuais e específicos sem a supressão total do diploma legal primitivo é denominada derrogação."
-            },
-            {
-                id: 54,
-                nivel: "Médio",
-                topico: "LINDB - Princípios Gerais de Direito",
-                pergunta: "Os 'princípios gerais do direito', indicados como terceiro recurso suplementar no artigo 4º da LINDB, referem-se a:",
-                alternativas: {
-                    A: "Regras específicas editadas pelas prefeituras municipais.",
-                    B: "Cláusulas estipuladas individualmente em contratos de adesão.",
-                    C: "Postulados fundamentais e preceitos básicos que orientam e sustentam todo o edifício do sistema jurídico.",
-                    D: "Opiniões emitidas em fóruns e redes sociais por leigos."
-                },
-                resposta: "C",
-                explicacao: "Os princípios gerais do direito constituem as premissas e ideias estruturantes que fundamentam a ordem jurídica (ex: vedação ao enriquecimento sem causa, boa-fé)."
-            },
-            {
-                id: 55,
-                nivel: "Fácil",
-                topico: "LINDB - Regra de Ouro da Repristinação",
-                pergunta: "A regra de ouro consagrada na legislação brasileira a respeito da repristinação é:",
-                alternativas: {
-                    A: "A repristinação é presumida e automática em todos os ramos do direito.",
-                    B: "A repristinação ocorre apenas se a primeira lei for infraconstitucional.",
-                    C: "A repristinação NÃO ocorre automaticamente; exige disposição expressa na nova lei.",
-                    D: "A repristinação é vedada até mesmo se houver previsão expressa do legislador."
-                },
-                resposta: "C",
-                explicacao: "O art. 2º, § 3º, deixa claro: sem previsão expressa, a lei revogada não se restaura simplesmente porque a lei revogadora perdeu a vigência."
-            },
-            {
-                id: 56,
-                nivel: "Médio",
-                topico: "LINDB - Fins Sociais",
-                pergunta: "Em um julgamento judicial de disputa de posse de imóvel urbano, o juiz observa a necessidade de mitigar o rigor de certa regra formal para preservar a função social da moradia e o bem-estar familiar. Essa conduta do julgador encontra respaldo expresso no:",
-                alternativas: {
-                    A: "Art. 1º da LINDB.",
-                    B: "Art. 3º da LINDB.",
-                    C: "Art. 5º da LINDB (atendimento aos fins sociais da lei e exigências do bem comum).",
-                    D: "Art. 13 da LINDB."
-                },
-                resposta: "C",
-                explicacao: "É exatamente a regra do art. 5º da LINDB, que vincula a interpretação teleológica do magistrado aos fins sociais e ao bem comum."
-            },
-            {
-                id: 57,
-                nivel: "Médio",
-                topico: "LINDB - Prova do Texto da Lei Estrangeira",
-                pergunta: "Caso um litigante estrangeiro alegue em juízo brasileiro o direito baseado em norma de seu país natal, e o juiz determine a comprovação do texto e vigência da norma (art. 14 da LINDB), quem possui o ônus de produzir essa prova?",
-                alternativas: {
-                    A: "O próprio juiz brasileiro, mediante expedição de ofício ao Itamaraty.",
-                    B: "A parte que invocou a lei estrangeira.",
-                    C: "O Ministério Público do Estado.",
-                    D: "O Embaixador do país estrangeiro sob pena de sanção diplomática."
-                },
-                resposta: "B",
-                explicacao: "O art. 14 estabelece que o juiz 'poderá exigir de quem a invoca prova do texto e da vigência da lei estrangeira'. O ônus probatório atinge a parte interessada."
-            },
-            {
-                id: 58,
-                nivel: "Fácil",
-                topico: "Resolução de Conflitos - Autotutela Excepcional",
-                pergunta: "A autotutela é uma forma de solução de conflito considerada excepcional no ordenamento moderno. Um exemplo legítimo de autotutela expressamente autorizado pelo Direito Civil é:",
-                alternativas: {
-                    A: "A invasão de propriedade alheia para cobrança de dívida vencida.",
-                    B: "A legítima defesa da posse e o desforço imediato pelo possuidor esbulhado.",
-                    C: "A recusa em pagar tributos federais alegando discórdia política.",
-                    D: "O cancelamento unilateral de contrato sem cláusula de distrato."
-                },
-                resposta: "B",
-                explicacao: "A autotutela só é permitida em hipóteses excepcionais expressamente previstas em lei, tais como a legítima defesa da posse e o desforço possessório imediato no Código Civil."
-            },
-            {
-                id: 59,
-                nivel: "Médio",
-                topico: "LINDB - Dimensão Mente",
-                pergunta: "A dimensão da LINDB denominada didaticamente no material como 'MENTE' abrange precipuamente as normas do sistema jurídico voltadas para:",
-                alternativas: {
-                    A: "Integração das lacunas normativas e regras hermenêuticas de interpretação da lei.",
-                    B: "Contagem dos prazos de vacatio legis em dias úteis.",
-                    C: "Homologação de sentenças estrangeiras de divórcio.",
-                    D: "Punibilidade criminal de analfabetos."
-                },
-                resposta: "A",
-                explicacao: "A dimensão MENTE compreende os processos intelectivos de interpretação e integração do direito (arts. 4º e 5º da LINDB: analogia, costumes, princípios gerais, fins sociais e bem comum)."
-            },
-            {
-                id: 60,
-                nivel: "Médio",
-                topico: "LINDB - Requisitos da Sentença Estrangeira",
-                pergunta: "Para que uma decisão judicial proferida pela Justiça dos Estados Unidos da América produza efeitos executivos regulares sobre bens localizados no Brasil, exige-se nos termos da LINDB e da CF/88:",
-                alternativas: {
-                    A: "Mera publicação da sentença em jornal de grande circulação local.",
-                    B: "Aprovação prévia por maioria simples da Câmara dos Deputados.",
-                    C: "Trânsito em julgado, tradução juramentada e homologação pelo Superior Tribunal de Justiça (STJ).",
-                    D: "Atribuição de efeito repristinatório automático pelo Tribunal de Justiça."
-                },
-                resposta: "C",
-                explicacao: "O art. 15 da LINDB impõe o trânsito em julgado e formalidades no país de origem, tradução oficial, além da indispensável homologação pelo STJ (art. 105, I, 'i', da CF)."
-            }
-        ];
-
-        // Estado da Aplicação
-        let estado = {
-            questaoAtualIndex: 0,
-            respostasUsuario: {}, // { indexQuestao: { selecionada: 'A'|'B'|'C'|'D', correta: boolean } }
-            opcaoSelecionadaTemp: null
-        };
-
-        const STORAGE_KEY = 'simulado_direito_privado_v1';
-
-        // Inicialização na carga da página
-        window.addEventListener('DOMContentLoaded', () => {
-            carregarProgressoSalvo();
-            atualizarInterface();
-        });
-
-        // Carregar estado salvo do localStorage
-        function carregarProgressoSalvo() {
-            try {
-                const salvo = localStorage.getItem(STORAGE_KEY);
-                if (salvo) {
-                    const dados = JSON.parse(salvo);
-                    if (dados && typeof dados.questaoAtualIndex === 'number' && dados.respostasUsuario) {
-                        estado.questaoAtualIndex = dados.questaoAtualIndex;
-                        estado.respostasUsuario = dados.respostasUsuario;
-                    }
-                }
-            } catch (e) {
-                console.error('Erro ao carregar dados do localStorage:', e);
-            }
-        }
-
-        // Salvar estado atual no localStorage
-        function salvarProgresso() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                    questaoAtualIndex: estado.questaoAtualIndex,
-                    respostasUsuario: estado.respostasUsuario
-                }));
-            } catch (e) {
-                console.error('Erro ao salvar progresso no localStorage:', e);
-            }
-        }
-
-        // Função Principal de Atualização da Interface
-        function atualizarInterface() {
-            const totalQuestoes = questoes.length;
-            const respondidas = Object.keys(estado.respostasUsuario).length;
-
-            // Calcular Estatísticas
-            let acertos = 0;
-            let erros = 0;
-            Object.values(estado.respostasUsuario).forEach(r => {
-                if (r.correta) acertos++;
-                else erros++;
-            });
-
-            const pctAcertos = respondidas > 0 ? Math.round((acertos / respondidas) * 100) : 0;
-            const pctErros = respondidas > 0 ? Math.round((erros / respondidas) * 100) : 0;
-            const pctProgresso = Math.round((respondidas / totalQuestoes) * 100);
-
-            // Atualizar Stats no Topo
-            document.getElementById('stat-questao-numero').textContent =
-                `${estado.questaoAtualIndex + 1} / ${totalQuestoes}`;
-            document.getElementById('stat-acertos').textContent = `${acertos} (${pctAcertos}%)`;
-            document.getElementById('stat-erros').textContent = `${erros} (${pctErros})%`;
-            document.getElementById('stat-aproveitamento').textContent = `${pctAcertos}%`;
-            document.getElementById('barra-progresso').style.width = `${pctProgresso}%`;
-
-            // Verificar se o simulado foi concluído por completo (60 respondidas)
-            if (respondidas === totalQuestoes && estado.questaoAtualIndex >= totalQuestoes - 1 && estado
-                .respostasUsuario[totalQuestoes - 1]) {
-                exibirTelaResultado(acertos, erros, pctAcertos, pctErros);
-                return;
-            }
-
-            document.getElementById('tela-simulado').classList.remove('hidden');
-            document.getElementById('tela-resultado').classList.add('hidden');
-
-            renderizarQuestaoAtual();
-        }
-
-        // Renderiza a questão ativa na tela
-        function renderizarQuestaoAtual() {
-            const q = questoes[estado.questaoAtualIndex];
-            const jaRespondida = estado.respostasUsuario[estado.questaoAtualIndex];
-
-            // Renderizar Badges
-            document.getElementById('badge-numero').textContent = `Questão ${q.id} de ${questoes.length}`;
-            document.getElementById('badge-nivel').textContent = `Nível ${q.nivel}`;
-            document.getElementById('badge-topico').textContent = q.topico;
-            document.getElementById('enunciado-texto').textContent = q.pergunta;
-
-            const containerAlt = document.getElementById('container-alternativas');
-            containerAlt.innerHTML = '';
-
-            estado.opcaoSelecionadaTemp = null;
-
-            const btnResponder = document.getElementById('btn-responder');
-            const btnProxima = document.getElementById('btn-proxima');
-            const caixaFeedback = document.getElementById('caixa-feedback');
-
-            // Resetar estados visuais de botões
-            btnResponder.disabled = true;
-            btnResponder.classList.remove('hidden');
-            btnProxima.classList.add('hidden');
-            caixaFeedback.classList.add('hidden');
-
-            // Renderizar opções A, B, C, D
-            ['A', 'B', 'C', 'D'].forEach(letra => {
-                const textoOpcao = q.alternativas[letra];
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className =
-                    `w-full text-left p-4 rounded-xl border-2 transition duration-150 flex items-start gap-3.5 text-sm md:text-base cursor-pointer focus:outline-none`;
-
-                let visualClass = "border-slate-200 bg-white hover:border-slate-300 text-slate-700";
-                let badgeClass = "bg-slate-100 text-slate-600 font-bold border border-slate-200";
-
-                if (jaRespondida) {
-                    btn.disabled = true;
-                    btn.classList.remove('cursor-pointer');
-
-                    if (letra === q.resposta) {
-                        // Alternativa Correta Destaque
-                        visualClass = "border-emerald-500 bg-emerald-50/70 text-emerald-900 font-medium";
-                        badgeClass = "bg-emerald-600 text-white font-bold";
-                    } else if (jaRespondida.selecionada === letra && !jaRespondida.correta) {
-                        // Alternativa Errada Selecionada pelo Usuário
-                        visualClass = "border-rose-500 bg-rose-50/70 text-rose-900 font-medium";
-                        badgeClass = "bg-rose-600 text-white font-bold";
-                    } else {
-                        visualClass = "border-slate-200 bg-slate-50 opacity-60 text-slate-500";
-                    }
-                }
-
-                btn.className += ` ${visualClass}`;
-
-                btn.innerHTML = `
-                    <span class="px-2.5 py-1 rounded-lg text-xs md:text-sm ${badgeClass} shrink-0">
-                        ${letra}
-                    </span>
-                    <span class="pt-0.5 leading-relaxed">${textoOpcao}</span>
-                `;
-
-                if (!jaRespondida) {
-                    btn.addEventListener('click', () => selecionarOpcao(letra, btn));
-                }
-
-                containerAlt.appendChild(btn);
-            });
-
-            // Se a questão já tiver sido respondida previamente
-            if (jaRespondida) {
-                btnResponder.classList.add('hidden');
-                btnProxima.classList.remove('hidden');
-
-                if (estado.questaoAtualIndex === questoes.length - 1) {
-                    btnProxima.querySelector('span').textContent = 'Ver Resultado Final';
-                } else {
-                    btnProxima.querySelector('span').textContent = 'Próxima Questão';
-                }
-
-                exibirFeedbackQuestao(q, jaRespondida);
-            }
-        }
-
-        // Seleção temporária de alternativa pelo candidato
-        function selecionarOpcao(letra, elemento) {
-            estado.opcaoSelecionadaTemp = letra;
-
-            // Limpar seleção visual dos outros botões
-            const container = document.getElementById('container-alternativas');
-            Array.from(container.children).forEach(child => {
-                child.classList.remove('border-brand-600', 'bg-brand-50/60', 'ring-2', 'ring-brand-500');
-                child.classList.add('border-slate-200', 'bg-white');
-            });
-
-            // Aplicar destaque no selecionado
-            elemento.classList.remove('border-slate-200', 'bg-white');
-            elemento.classList.add('border-brand-600', 'bg-brand-50/60', 'ring-2', 'ring-brand-500');
-
-            // Habilitar botão responder
-            document.getElementById('btn-responder').disabled = false;
-        }
-
-        // Submeter resposta
-        function responderQuestao() {
-            if (!estado.opcaoSelecionadaTemp) return;
-
-            const q = questoes[estado.questaoAtualIndex];
-            const eCorreta = estado.opcaoSelecionadaTemp === q.resposta;
-
-            // Gravar estado
-            estado.respostasUsuario[estado.questaoAtualIndex] = {
-                selecionada: estado.opcaoSelecionadaTemp,
-                correta: eCorreta,
-                timestamp: Date.now()
-            };
-
-            salvarProgresso();
-            atualizarInterface();
-        }
-
-        // Avançar para a próxima questão
-        function proximaQuestao() {
-            if (estado.questaoAtualIndex < questoes.length - 1) {
-                estado.questaoAtualIndex++;
-                salvarProgresso();
-                atualizarInterface();
-                window.scrollTo({
-                    top: 0,
-                    behavior: 'smooth'
-                });
-            } else {
-                // Se for a última questão
-                atualizarInterface();
-            }
-        }
-
-        // Exibir caixa de feedback pedagógico
-        function exibirFeedbackQuestao(q, respostaUsuario) {
-            const caixa = document.getElementById('caixa-feedback');
-            const titulo = document.getElementById('feedback-titulo');
-            const explicacao = document.getElementById('feedback-explicacao');
-
-            caixa.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-rose-50', 'border-rose-200');
-
-            if (respostaUsuario.correta) {
-                caixa.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
-                titulo.className = "font-bold text-base md:text-lg mb-2 text-emerald-800 flex items-center gap-2";
-                titulo.innerHTML = `<span>✅</span> <span>CORRETA! Você acertou a questão.</span>`;
-            } else {
-                caixa.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-900');
-                titulo.className = "font-bold text-base md:text-lg mb-2 text-rose-800 flex items-center gap-2";
-                titulo.innerHTML =
-                    `<span>✕</span> <span>INCORRETA! A alternativa correta era a letra ${q.resposta}.</span>`;
-            }
-
-            explicacao.innerHTML = `
-                <p class="font-semibold text-slate-800 mb-1">Fundamentação e Explicativo:</p>
-                <p class="text-slate-700 leading-relaxed">${q.explicacao}</p>
-            `;
-        }
-
-        // Exibir Tela de Resultado Final
-        function exibirTelaResultado(acertos, erros, pctAcertos, pctErros) {
-            document.getElementById('tela-simulado').classList.add('hidden');
-            document.getElementById('tela-resultado').classList.remove('hidden');
-
-            document.getElementById('res-acertos').textContent = `${acertos} / 60`;
-            document.getElementById('res-erros').textContent = `${erros} / 60`;
-            document.getElementById('res-porcentagem').textContent = `${pctAcertos}%`;
-
-            const boxMensagem = document.getElementById('mensagem-desempenho');
-            let mensagemHTML = "";
-
-            if (pctAcertos >= 90) {
-                mensagemHTML = `
-                    <div class="font-bold text-emerald-800 text-lg mb-1">🌟 Excelente Desempenho! (${pctAcertos}%)</div>
-                    <p>Parabéns! Você demonstrou um domínio sobressalente e consistente de toda a matéria de Teoria Geral do Direito Privado e LINDB. Seu nível de conhecimento está altamente preparado para provas de alto nível de concursos públicos!</p>
-                `;
-                boxMensagem.className =
-                    "p-5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm md:text-base leading-relaxed";
-            } else if (pctAcertos >= 80) {
-                mensagemHTML = `
-                    <div class="font-bold text-blue-800 text-lg mb-1">👏 Ótimo Desempenho! (${pctAcertos}%)</div>
-                    <p>Muito bem! Você obteve uma excelente pontuação no simulado. Mantenha essa rotina de revisões para lapidar detalhes pontuais das regras de transição da LINDB e fixar 100% dos tópicos.</p>
-                `;
-                boxMensagem.className =
-                    "p-5 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 text-sm md:text-base leading-relaxed";
-            } else if (pctAcertos >= 70) {
-                mensagemHTML = `
-                    <div class="font-bold text-amber-800 text-lg mb-1">👍 Bom Desempenho! (${pctAcertos}%)</div>
-                    <p>Você compreendeu os conceitos fundamentais do Direito Privado e da LINDB! Recomendamos revisar as questões incorretas para fortalecer os pontos que geraram dúvidas pontuais durante a resolução.</p>
-                `;
-                boxMensagem.className =
-                    "p-5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm md:text-base leading-relaxed";
-            } else if (pctAcertos >= 60) {
-                mensagemHTML = `
-                    <div class="font-bold text-slate-800 text-lg mb-1">📘 Desempenho Razoável. Continue Estudando! (${pctAcertos}%)</div>
-                    <p>Você atingiu a pontuação mínima de corte recomendada. Para garantir uma margem mais sólida de aprovação em concursos, revise com atenção os artigos da LINDB (especialmente Arts. 1º, 2º, 6º, 13 a 15) e refaça o simulado.</p>
-                `;
-                boxMensagem.className =
-                    "p-5 rounded-xl bg-slate-100 border border-slate-300 text-slate-800 text-sm md:text-base leading-relaxed";
-            } else {
-                mensagemHTML = `
-                    <div class="font-bold text-rose-800 text-lg mb-1">📚 Recomenda-se Revisar o Conteúdo Teórico (${pctAcertos}%)</div>
-                    <p>Você ainda está consolidando o aprendizado deste conteúdo. Não desanime! Leia atentamente o material teórico de revisão anexado, estude as explicações de cada questão e refaça o simulado até atingir seu objetivo.</p>
-                `;
-                boxMensagem.className =
-                    "p-5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-sm md:text-base leading-relaxed";
-            }
-
-            boxMensagem.innerHTML = mensagemHTML;
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        }
-
-        // Modal de Navegação / Quadro de Questões
-        function abrirNavegadorQuestoes() {
-            const grid = document.getElementById('grid-botoes-questoes');
-            grid.innerHTML = '';
-
-            questoes.forEach((q, idx) => {
-                const btn = document.createElement('button');
-                const resp = estado.respostasUsuario[idx];
-
-                let corClass = "bg-slate-100 text-slate-700 hover:bg-slate-200 border-slate-200";
-
-                if (resp) {
-                    if (resp.correta) {
-                        corClass = "bg-emerald-500 text-white font-bold hover:bg-emerald-600";
-                    } else {
-                        corClass = "bg-rose-500 text-white font-bold hover:bg-rose-600";
-                    }
-                }
-
-                if (idx === estado.questaoAtualIndex) {
-                    corClass += " ring-2 ring-brand-600 ring-offset-2";
-                }
-
-                btn.className =
-                    `h-10 text-xs sm:text-sm font-semibold rounded-lg transition border flex items-center justify-center ${corClass}`;
-                btn.textContent = idx + 1;
-
-                btn.onclick = () => {
-                    estado.questaoAtualIndex = idx;
-                    salvarProgresso();
-                    atualizarInterface();
-                    exibirDetalheRevisaoQuestao(idx);
-                };
-
-                grid.appendChild(btn);
-            });
-
-            document.getElementById('detalhes-revisao').classList.add('hidden');
-            document.getElementById('modal-navegacao').classList.remove('hidden');
-        }
-
-        function fecharNavegadorQuestoes() {
-            document.getElementById('modal-navegacao').classList.add('hidden');
-        }
-
-        // Exibe os detalhes da questão ao clicar no quadro
-        function exibirDetalheRevisaoQuestao(idx) {
-            const q = questoes[idx];
-            const resp = estado.respostasUsuario[idx];
-            const container = document.getElementById('detalhes-revisao');
-
-            container.classList.remove('hidden');
-
-            let statusHTML = '<span class="text-slate-500 font-semibold">Pendente (Não Respondida)</span>';
-            if (resp) {
-                statusHTML = resp.correta ?
-                    '<span class="text-emerald-600 font-bold">✅ Resposta Correta</span>' :
-                    '<span class="text-rose-600 font-bold">✕ Resposta Incorreta</span>';
-            }
-
-            container.innerHTML = `
-                <div class="flex items-center justify-between text-xs pb-2 border-b border-slate-200">
-                    <span class="font-bold text-slate-700">Questão ${q.id} - ${q.topico}</span>
-                    <div>Status: ${statusHTML}</div>
-                </div>
-                <p class="text-xs md:text-sm text-slate-800 font-medium leading-relaxed">${q.pergunta}</p>
-                <div class="text-xs space-y-1 bg-white p-3 rounded-lg border border-slate-200">
-                    <p><strong class="text-slate-700">Sua Escolha:</strong> ${resp ? `${resp.selecionada}) ${q.alternativas[resp.selecionada]}` : 'Nenhuma'}</p>
-                    <p><strong class="text-emerald-700">Gabarito Correto:</strong> ${q.resposta}) ${q.alternativas[q.resposta]}</p>
-                </div>
-                <div class="text-xs text-slate-600 bg-blue-50/60 p-3 rounded-lg border border-blue-100">
-                    <strong>Explicativo:</strong> ${q.explicacao}
-                </div>
-                <button onclick="fecharNavegadorQuestoes()" class="w-full py-2 bg-brand-600 text-white font-medium rounded-lg text-xs hover:bg-brand-700 transition">
-                    Ir para esta questão no simulado ➔
-                </button>
-            `;
-        }
-
-        // Modal de Confirmação para Reiniciar o Simulado
-        function solicitarReiniciar() {
-            document.getElementById('modal-confirmacao').classList.remove('hidden');
-        }
-
-        function fecharModalConfirmacao() {
-            document.getElementById('modal-confirmacao').classList.add('hidden');
-        }
-
-        function confirmarReiniciar() {
-            fecharModalConfirmacao();
-            fecharNavegadorQuestoes();
-
-            // Apagar dados do localStorage
-            try {
-                localStorage.removeItem(STORAGE_KEY);
-            } catch (e) {
-                console.error(e);
-            }
-
-            // Zerar estado
-            estado = {
-                questaoAtualIndex: 0,
-                respostasUsuario: {},
-                opcaoSelecionadaTemp: null
-            };
-
-            atualizarInterface();
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        }
-    </script>
+    <script src="script.js"></script>
 </body>
 
 </html>
