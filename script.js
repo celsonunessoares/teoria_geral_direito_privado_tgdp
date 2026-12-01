@@ -2388,7 +2388,7 @@
             // Atualiza estilo ativo na sidebar
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.classList.remove('bg-blue-50', 'text-blue-700', 'dark:bg-blue-950/60', 'dark:text-blue-300',
-                    'font-bold', 'ring-2', 'ring-white/70');
+                    'font-bold', 'ring-2', 'ring-white/70', 'ring-blue-300', 'ring-violet-300');
                 if (btn.id === 'nav-dashboard' || btn.id === 'nav-estudos') {
                     btn.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100',
                         'dark:hover:bg-slate-800/70');
@@ -2405,7 +2405,8 @@
             const activeBtn = document.getElementById(activeNavId);
             if (activeBtn) {
                 if (activeNavId === 'nav-dashboard' || activeNavId === 'nav-estudos') {
-                    activeBtn.classList.add('ring-2', 'ring-white/70', 'font-bold');
+                    const activeRing = activeNavId === 'nav-dashboard' ? 'ring-blue-300' : 'ring-violet-300';
+                    activeBtn.classList.add('ring-2', activeRing, 'font-bold');
                 } else {
                     activeBtn.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100',
                         'dark:hover:bg-slate-800/70');
